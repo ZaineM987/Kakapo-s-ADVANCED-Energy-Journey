@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kākāpō's Advanced Energy & Infrastructure Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Macron-Verified Typography (Playbook Lesson 3): Lora (Latin Extended-A macrons) + Inter UI/body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* QA Phase 6 Mobile Hygiene: touch-action: pan-y across html, body, scroll areas, and buttons */
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #fffbeb; /* Warm energetic amber-50 architectural blueprint tint */
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            overscroll-behavior-y: none;
+        }
+
+        /* Lock serif headings to Lora native 700 with font-synthesis: none so macrons (ā ē ī ō ū) stay crisp */
+        h1, h2, h3, .serif-heading {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        /* Architectural Blueprint & Energy Grid */
+        .blueprint-grid {
+            background-image:
+                linear-gradient(to right, rgba(245, 158, 11, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(14, 165, 233, 0.12) 1px, transparent 1px);
+            background-size: 36px 36px;
+            z-index: 0;
+        }
+
+        .animate-float { animation: float 4s ease-in-out infinite; transform-origin: bottom center; }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1) rotate(-1deg); }
+            50% { transform: translateY(-10px) scale(1.02) rotate(1deg); }
+            100% { transform: translateY(0px) scale(1) rotate(-1deg); }
+        }
+
+        .animate-bounce-fast { animation: bounce-fast 0.6s infinite; }
+        @keyframes bounce-fast {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+
+        .animate-pulse-glow { animation: pulse-glow 2.5s infinite alternate; }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
+            100% { box-shadow: 0 0 32px rgba(14, 165, 233, 0.6); }
+        }
+
+        .game-btn {
+            box-shadow: 0 6px 0px rgba(0, 0, 0, 0.15);
+            transition: all 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+            touch-action: pan-y;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(5px) !important;
+            box-shadow: 0 1px 0px rgba(0, 0, 0, 0.15) !important;
+        }
+        .level-locked { filter: grayscale(100%) opacity(0.6); pointer-events: none; }
+
+        .error-shake { animation: shake 0.4s cubic-bezier(.36, .07, .19, .97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+            40%, 60% { transform: translate3d(8px, 0, 0); }
+        }
+
+        .screen-container {
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease-in-out;
+        }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: pop 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 100;
+            font-size: 2rem;
+        }
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot)); opacity: 0; }
+        }
+
+        .star-filled {
+            filter: grayscale(0%) opacity(1) drop-shadow(0 0 6px #f59e0b);
+            transform: scale(1.12);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .star-empty {
+            filter: grayscale(100%) opacity(0.38);
+            transform: scale(0.9);
+            transition: all 0.3s;
+        }
+
+        /* QA Phase 6 Smartphone Scroll System */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .scroll-area, .scroll-area * {
+            touch-action: pan-y !important;
+        }
+
+        .scroll-area::-webkit-scrollbar { width: 10px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(245, 158, 11, 0.12); border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: rgba(217, 119, 6, 0.55);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .tts-active {
+            box-shadow: 0 0 0 6px rgba(14, 165, 233, 0.48) !important;
+            border-color: #0284c7 !important;
+            transform: scale(1.015);
+            transition: all 0.25s ease-in-out;
+        }
+
+        .speech-bubble { position: relative; }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -20px; left: 50%;
+            transform: translateX(-50%);
+            border-width: 20px 20px 0;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+            display: block; width: 0; z-index: 1;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -28px; left: 50%;
+            transform: translateX(-50%);
+            border-width: 26px 26px 0;
+            border-style: solid;
+            border-color: #fcd34d transparent transparent transparent;
+            display: block; width: 0; z-index: 0;
+        }
+
+        .nature-element {
+            position: absolute;
+            opacity: 0.4;
+            animation: drift linear infinite;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 3rem;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+        @keyframes drift {
+            from { transform: translateX(-20vw) rotate(0deg); }
+            to { transform: translateX(120vw) rotate(360deg); }
+        }
+
+        .natural-sun {
+            position: absolute;
+            top: -10%; left: -10%;
+            width: 320px; height: 320px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            animation: pulse-sun 5s infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes pulse-sun {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.25); }
+        }
+
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #f59e0b,
+                #f59e0b 14px,
+                #0284c7 14px,
+                #0284c7 28px
+            );
+        }
+
+        #level-visual div { font-size: 4rem !important; line-height: 1 !important; }
+        @media (min-width: 640px) { #level-visual div { font-size: 6rem !important; } }
+    </style>
+</head>
+<body>
+
+    <!-- Engineering Blueprint Background with Energy & Infrastructure Motifs -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden blueprint-grid">
+        <div class="natural-sun"></div>
+        <div class="nature-element" style="top: 14%; animation-duration: 45s; font-size: 4rem;">⚡</div>
+        <div class="nature-element" style="top: 34%; animation-duration: 60s; animation-delay: -20s; font-size: 3.5rem;">🏗️</div>
+        <div class="nature-element" style="top: 56%; animation-duration: 50s; animation-delay: -10s; font-size: 4.5rem;">🌉</div>
+        <div class="nature-element" style="top: 76%; animation-duration: 70s; animation-delay: -30s; font-size: 3.5rem;">⚙️</div>
+        <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-amber-100/80 via-sky-100/40 to-transparent opacity-80"></div>
+    </div>
+
+    <!-- Refined Aotearoa Wildlife SVGs (Flagship Kākāpō with engineer hard hat, pounamu fern emblem & lanyard) -->
+    <template id="svg-kakapo">
+        <svg viewBox="0 0 120 120" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl" aria-label="Kākāpō">
+            <!-- Tail feathers -->
+            <path d="M32,84 L18,104 L42,96 Z" fill="#3f5f2c"/>
+            <!-- Main mossy body -->
+            <ellipse cx="60" cy="70" rx="33" ry="35" fill="#5b823f"/>
+            <!-- Warm mottled belly & wing barring -->
+            <ellipse cx="62" cy="76" rx="22" ry="24" fill="#82a854" opacity="0.85"/>
+            <path d="M36,64 Q24,78 36,92 Q48,84 44,68 Z" fill="#466830"/>
+            <path d="M84,64 Q96,78 84,92 Q72,84 76,68 Z" fill="#466830"/>
+            <path d="M46,68 Q60,72 74,68 M44,78 Q60,83 76,78 M48,88 Q60,92 72,88" stroke="#3c5827" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.55"/>
+            <!-- Engineer lanyard & ID badge -->
+            <path d="M48,57 L60,77 L72,57" fill="none" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="53" y="75" width="14" height="11" rx="2.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+            <path d="M59,77.5 L57,81 L60,81 L58.5,84.5 L63,80 L60,80 Z" fill="#f59e0b"/>
+            <!-- Head & distinctive owl-parrot facial disc -->
+            <circle cx="60" cy="39" r="23" fill="#6f9749"/>
+            <ellipse cx="60" cy="42" rx="19" ry="15" fill="#b7cc7e"/>
+            <ellipse cx="51" cy="41" rx="7.5" ry="7.5" fill="#d9e5a6"/>
+            <ellipse cx="69" cy="41" rx="7.5" ry="7.5" fill="#d9e5a6"/>
+            <!-- Expressive dark eyes with catchlights -->
+            <circle cx="51" cy="40" r="3.4" fill="#182214"/>
+            <circle cx="69" cy="40" r="3.4" fill="#182214"/>
+            <circle cx="52.2" cy="38.8" r="1.2" fill="#ffffff"/>
+            <circle cx="70.2" cy="38.8" r="1.2" fill="#ffffff"/>
+            <!-- Whisker-like facial bristles & sturdy pale grey beak -->
+            <path d="M45,48 L39,51 M46,51 L41,55 M75,48 L81,51 M74,51 L79,55" stroke="#536835" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M53,45 Q60,42 67,45 L60,57 Z" fill="#d5cbb8" stroke="#7d7463" stroke-width="1.4"/>
+            <!-- Amber Engineer Hard Hat with Pounamu Fern Emblem -->
+            <path d="M40,25 Q60,9 80,25 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+            <rect x="36" y="23" width="48" height="5" rx="2.5" fill="#fbbf24" stroke="#b45309" stroke-width="1.6"/>
+            <path d="M60,14 C57,17 57,21 60,22 C63,21 63,17 60,14 Z" fill="#0f766e"/>
+            <path d="M60,15 L60,22 M58,18 L62,18" stroke="#ccfbf1" stroke-width="1" stroke-linecap="round"/>
+            <!-- Sturdy feet -->
+            <path d="M49,102 L46,110 M53,103 L53,111 M67,103 L67,111 M71,102 L74,110" stroke="#7c7364" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <template id="svg-kekeno">
+        <svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl" aria-label="Kekeno">
+            <path d="M12,84 C30,94 70,94 80,68 C90,40 76,20 60,25 C50,28 45,45 35,55 C20,70 12,70 12,84 Z" fill="#4f4946"/>
+            <path d="M24,78 C40,86 64,84 72,66" stroke="#6c6460" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <path d="M40,70 C50,86 70,80 60,65 Z" fill="#322e2c"/>
+            <circle cx="65" cy="35" r="3.2" fill="#000"/>
+            <circle cx="66" cy="34" r="1" fill="#fff"/>
+            <circle cx="80" cy="33" r="3.8" fill="#1a1a1a"/>
+            <path d="M82,36 L95,39 M82,39 L93,45 M80,41 L90,48" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <template id="svg-kiwi">
+        <svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl" aria-label="Kiwi">
+            <path d="M42,76 L42,91 M36,91 L48,91 M60,76 L60,91 M54,91 L66,91" stroke="#c86d32" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="52" cy="56" rx="34" ry="25" fill="#634537"/>
+            <path d="M35,50 Q52,44 70,52 M38,60 Q54,56 72,62" stroke="#4a3126" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <circle cx="26" cy="45" r="15" fill="#634537"/>
+            <path d="M13,50 Q6,66 3,82" stroke="#e8c39e" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="21" cy="42" r="2.8" fill="#000"/>
+            <circle cx="22" cy="41" r="0.9" fill="#fff"/>
+        </svg>
+    </template>
+
+    <template id="svg-huntaway">
+        <svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl" aria-label="Huntaway">
+            <path d="M30,90 L30,50 C30,30 50,30 60,35 C75,40 85,50 85,70 L85,90 Z" fill="#1b1b1b"/>
+            <path d="M60,65 C75,65 85,75 85,90 L60,90 Z" fill="#c9752d"/>
+            <circle cx="56" cy="40" r="4" fill="#c9752d"/>
+            <path d="M75,55 C85,55 85,65 85,70 C75,70 70,65 75,55 Z" fill="#c9752d"/>
+            <path d="M35,35 C25,45 25,60 35,55 Z" fill="#111111"/>
+            <circle cx="85" cy="55" r="3.2" fill="#000"/>
+            <circle cx="65" cy="45" r="2.8" fill="#fff"/>
+            <circle cx="66" cy="45" r="1.6" fill="#000"/>
+            <rect x="33" y="64" width="32" height="6" rx="3" fill="#0284c7"/>
+        </svg>
+    </template>
+
+    <template id="svg-kea">
+        <svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl" aria-label="Kea">
+            <path d="M40,80 L40,90 M55,80 L55,90" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+            <path d="M20,60 L6,86 L26,75 Z" fill="#465936"/>
+            <ellipse cx="46" cy="55" rx="25" ry="30" fill="#5e6e44"/>
+            <path d="M40,55 C55,55 60,70 45,76 Z" fill="#e05d15"/>
+            <circle cx="61" cy="35" r="18" fill="#5e6e44"/>
+            <path d="M76,30 C92,30 92,50 80,56 C85,45 80,40 75,40 Z" fill="#3f3f46"/>
+            <circle cx="66" cy="32" r="2.8" fill="#000"/>
+            <circle cx="67" cy="31" r="0.9" fill="#fff"/>
+            <circle cx="55" cy="40" r="4" fill="#d95e16" opacity="0.6"/>
+        </svg>
+    </template>
+
+    <template id="svg-whio">
+        <svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl" aria-label="Whio">
+            <ellipse cx="50" cy="60" rx="35" ry="25" fill="#52687c"/>
+            <circle cx="75" cy="40" r="15" fill="#52687c"/>
+            <path d="M68,54 Q78,78 40,84 Z" fill="#8b4e2b"/>
+            <path d="M85,35 Q98,40 88,45 Z" fill="#f3d5c5"/>
+            <circle cx="78" cy="35" r="3" fill="#facc15"/>
+            <circle cx="78" cy="35" r="1.5" fill="#000"/>
+        </svg>
+    </template>
+
+    <template id="svg-tui">
+        <svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl" aria-label="Tūī">
+            <path d="M28,80 Q50,90 66,70 Q76,40 60,28 Q40,28 28,50 Z" fill="#172c3c"/>
+            <path d="M36,56 Q52,48 64,62" stroke="#0d9488" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.55"/>
+            <circle cx="56" cy="58" r="6.5" fill="#ffffff" filter="drop-shadow(0 2px 2px rgba(0,0,0,0.3))"/>
+            <circle cx="64" cy="35" r="2.4" fill="#000"/>
+            <circle cx="65" cy="34" r="0.8" fill="#fff"/>
+            <path d="M68,32 Q86,35 68,40 Z" fill="#111827"/>
+        </svg>
+    </template>
+
+    <template id="svg-ruru">
+        <svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl" aria-label="Ruru">
+            <ellipse cx="50" cy="66" rx="30" ry="25" fill="#5c4033"/>
+            <path d="M35,62 Q50,68 65,62 M38,74 Q50,79 62,74" stroke="#d6b98c" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65"/>
+            <circle cx="50" cy="36" r="22" fill="#4a3020"/>
+            <circle cx="40" cy="36" r="8.5" fill="#f5c531"/>
+            <circle cx="60" cy="36" r="8.5" fill="#f5c531"/>
+            <circle cx="40" cy="36" r="3.4" fill="#000"/>
+            <circle cx="60" cy="36" r="3.4" fill="#000"/>
+            <circle cx="41" cy="35" r="1" fill="#fff"/>
+            <circle cx="61" cy="35" r="1" fill="#fff"/>
+            <path d="M45,46 L55,46 L50,55 Z" fill="#1f2937"/>
+        </svg>
+    </template>
+
+    <template id="svg-takahe">
+        <svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl" aria-label="Takahē">
+            <ellipse cx="45" cy="60" rx="35" ry="30" fill="#1e4073"/>
+            <path d="M24,54 Q46,42 66,58" stroke="#0f766e" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <ellipse cx="70" cy="40" rx="15" ry="18" fill="#1e4073"/>
+            <path d="M80,29 Q96,45 80,55 Z" fill="#c82828"/>
+            <circle cx="74" cy="35" r="2.8" fill="#000"/>
+            <circle cx="75" cy="34" r="0.9" fill="#fff"/>
+            <path d="M35,80 L35,95 M55,80 L55,95" stroke="#c82828" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <template id="svg-piwakawaka">
+        <svg viewBox="0 0 100 100" class="w-32 h-32 sm:w-48 sm:h-48 drop-shadow-2xl" aria-label="Pīwakawaka">
+            <path d="M40,55 C40,40 50,30 65,30 C75,30 80,40 75,55 C70,70 50,75 40,55 Z" fill="#8B5A2B"/>
+            <path d="M60,35 C70,35 75,45 70,55 Z" fill="#4A3020"/>
+            <ellipse cx="55" cy="50" rx="15" ry="10" fill="#E6DCC8"/>
+            <path d="M75,45 L85,42 L78,50 Z" fill="#333"/>
+            <circle cx="65" cy="40" r="3" fill="#000"/>
+            <circle cx="66" cy="39" r="1" fill="#fff"/>
+            <path d="M45,55 C20,40 10,60 15,80 C30,70 45,75 55,65 Z" fill="#A08060"/>
+            <path d="M15,80 C25,85 45,85 55,75" fill="none" stroke="#fff" stroke-width="2"/>
+            <path d="M50,70 L45,85 M55,70 L55,85" stroke="#333" stroke-width="2"/>
+        </svg>
+    </template>
+
+    <!-- Mobile-Optimized Top-Right Controls -->
+    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 z-[60] flex gap-1.5 sm:gap-3 pointer-events-auto items-center">
+        <button id="btn-educator" class="game-btn bg-amber-500 hover:bg-amber-400 text-white rounded-full w-11 h-11 sm:w-16 sm:h-16 flex items-center justify-center text-xl sm:text-3xl border-2 sm:border-4 border-white shadow-lg" title="Educator Notes & Voice Settings" aria-label="Educator Notes">🎓</button>
+        <button id="btn-music" class="game-btn bg-sky-600 hover:bg-sky-500 text-white rounded-full w-11 h-11 sm:w-16 sm:h-16 flex items-center justify-center text-xl sm:text-3xl border-2 sm:border-4 border-white shadow-lg" title="Toggle Ambient Music" aria-label="Toggle Music">🎵</button>
+        <button id="btn-speed" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white rounded-full px-3 sm:px-5 h-11 sm:h-16 flex items-center justify-center gap-1 sm:gap-1.5 text-lg sm:text-2xl font-extrabold border-2 sm:border-4 border-white shadow-lg" title="Voice Speed: Normal 0.96x (Tap to cycle)">
+            <span id="speed-icon">🗣️</span>
+            <span id="speed-label" class="text-xs sm:text-base tracking-tight">Normal</span>
+        </button>
+        <button id="btn-speech" class="game-btn bg-orange-500 hover:bg-orange-400 text-white rounded-full w-11 h-11 sm:w-16 sm:h-16 flex items-center justify-center text-xl sm:text-3xl border-2 sm:border-4 border-white shadow-lg" title="Read Aloud" aria-label="Read Aloud">🔊</button>
+    </div>
+
+    <!-- MAIN HUB SCREEN -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-16 sm:pt-20 pb-4 z-20 pointer-events-none">
+        <div class="bg-white/95 p-4 sm:p-7 rounded-3xl shadow-2xl border-4 border-amber-400 mb-4 text-center max-w-4xl mx-4 z-10 shrink-0 mt-3 sm:mt-0 relative overflow-hidden pointer-events-auto">
+            <div class="absolute top-0 left-0 w-full h-3 hazard-stripe"></div>
+            <div class="flex flex-col items-center mt-1.5">
+                <div id="hub-badge" class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 border border-amber-300 rounded-full px-3.5 py-1 text-xs sm:text-sm font-bold uppercase tracking-wider mb-2">
+                    <span id="hub-kakapo-mini" class="inline-flex items-center justify-center w-6 h-6"></span>
+                    <span>Ages 10–12 • Core 50 Energy &amp; Kaitiakitanga</span>
+                </div>
+            </div>
+            <!-- Macron-safe gradient heading with pt-1.5 pb-0.5 so macrons on Kākāpō never clip -->
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-orange-600 to-sky-700 pt-1.5 pb-0.5 mb-2 drop-shadow-sm serif-heading">
+                Kākāpō's Advanced Energy &amp; Infrastructure Journey
+            </h1>
+            <p class="text-slate-700 text-sm sm:text-xl font-semibold max-w-3xl mx-auto" id="hub-instruction">
+                Kia ora, Junior Infrastructure Engineer! Step into Aotearoa's power grids, water networks, and resilient cities to master 50 real-world challenges across 10 levels.
+            </p>
+            <!-- Hub Utility Bar: QA Unlock All Control -->
+            <div class="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <button id="btn-qa-unlock" class="game-btn bg-slate-800 hover:bg-slate-700 text-amber-300 rounded-full px-4 py-2 text-xs sm:text-sm font-bold border-2 border-amber-400 shadow-md flex items-center gap-1.5" title="Unlock all 10 levels for QA testing or classroom walkthroughs">
+                    <span id="qa-unlock-icon">🔓</span>
+                    <span id="qa-unlock-label">QA Unlock All</span>
+                </button>
+            </div>
+        </div>
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 relative z-10 w-full max-w-5xl px-4 overflow-y-auto scroll-area flex-1 min-h-0 pb-36 sm:pb-16 pointer-events-auto"></div>
+    </div>
+
+    <!-- LEVEL PLAY SCREEN (pt-24 sm:pt-24 ensures 320px header clearance) -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-24 sm:pt-24 pointer-events-none">
+        <!-- Top-Left Back + Star Progress Bar (capped at max-w-[46%] sm:max-w-[50%] per QA Phase 6) -->
+        <div class="absolute top-2 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-3 pointer-events-auto max-w-[46%] sm:max-w-[50%]">
+            <button id="btn-back" class="game-btn bg-rose-500 hover:bg-rose-400 text-white rounded-full px-3.5 py-1.5 sm:px-7 sm:py-3 font-extrabold text-sm sm:text-xl border-2 sm:border-4 border-white whitespace-nowrap shadow-lg">⬅️ Grid Map</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2.5 sm:px-5 py-1 sm:py-2.5 flex items-center gap-1 sm:gap-1.5 shadow-lg border-2 border-amber-300 min-h-[32px] sm:min-h-[48px] flex-wrap"></div>
+        </div>
+
+        <div class="relative flex-1 min-h-0 block p-4 sm:p-8 overflow-y-auto scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-start w-full max-w-4xl mx-auto">
+                <!-- Speech Bubble Scenario Prompt -->
+                <div id="instruction-box" class="speech-bubble bg-white p-5 sm:p-8 rounded-3xl shadow-xl border-8 border-amber-300 text-center w-full mb-7 sm:mb-9 transition-all duration-300 z-20 cursor-pointer" title="Tap to hear scenario">
+                    <div id="concept-badge" class="inline-block bg-sky-100 text-sky-900 text-xs sm:text-sm font-bold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2.5 border border-sky-200"></div>
+                    <p id="level-instruction" class="text-lg sm:text-2xl lg:text-3xl text-slate-800 leading-snug serif-heading"></p>
+                </div>
+
+                <!-- Wildlife Guide & Concept Visual -->
+                <div id="level-character" class="mb-2 z-10 transform scale-90 sm:scale-110 origin-bottom filter drop-shadow-2xl"></div>
+                <div id="level-visual" class="bg-white/95 p-4 sm:p-6 rounded-full shadow-lg border-4 border-amber-200 font-black text-gray-800 text-center flex items-center justify-center min-w-[105px] min-h-[105px] mb-5 sm:mb-7 transition-transform duration-200 animate-pulse-glow"></div>
+
+                <!-- Live Diagnostic Field Clue / Germane Schema Takeaway Banner -->
+                <div id="field-clue-banner" class="hidden w-full max-w-3xl mb-4 px-5 py-4 rounded-2xl border-4 text-left shadow-md transition-all duration-300">
+                    <p id="field-clue-text" class="text-sm sm:text-lg font-bold leading-snug"></p>
+                </div>
+
+                <!-- Option Cards -->
+                <div id="level-options" class="flex flex-col w-full max-w-3xl gap-3.5 sm:gap-4 shrink-0 px-1 sm:px-2"></div>
+
+                <!-- Explicit 45svh bottom scroll cushion + mobile swipe hint (QA Phase 6) -->
+                <div class="w-full h-[45svh] shrink-0 pointer-events-none flex items-start justify-center pt-6">
+                    <span class="text-xs sm:text-sm font-semibold text-amber-800/75 bg-white/75 border border-amber-200 rounded-full px-4 py-1.5 shadow-sm">
+                        ↕️ Swipe up or down anytime to compare all three choices
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div id="loading-overlay" class="absolute inset-0 bg-slate-900/80 backdrop-blur-md z-[55] hidden flex-col items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-auto">
+            <div class="text-7xl animate-spin mb-6">⚙️</div>
+            <h3 class="text-2xl sm:text-4xl text-amber-100 bg-amber-600/90 px-10 py-4 rounded-full shadow-2xl border-4 border-amber-300 serif-heading">Inspecting Next Sector...</h3>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL (Levels 1-9) -->
+    <div id="modal-success" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto">
+        <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-2xl border-8 border-amber-400 text-center max-w-md mx-4 transform transition-transform scale-90" id="success-box">
+            <div class="text-7xl mb-4 animate-bounce">⚡</div>
+            <h2 class="text-3xl sm:text-4xl text-amber-700 pt-1 pb-0.5 mb-3 serif-heading" id="success-title">Ka pai! Sector Verified!</h2>
+            <p class="text-lg sm:text-xl font-semibold text-slate-700 mb-7" id="success-msg">You mastered all 5 energy and infrastructure principles in this sector.</p>
+            <button id="btn-next" class="game-btn bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-2xl py-4 px-8 rounded-full border-4 border-white w-full shadow-lg">Next Sector!</button>
+        </div>
+    </div>
+
+    <!-- FINALE MODAL (Level 10 Concept #50) -->
+    <div id="modal-finale" class="absolute inset-0 bg-slate-900/80 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto">
+        <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-2xl border-8 border-amber-500 text-center max-w-lg mx-4 transform transition-transform scale-90 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 blueprint-grid opacity-30 pointer-events-none"></div>
+            <div id="finale-kakapo" class="flex justify-center mb-3 relative z-10"></div>
+            <h2 class="text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-amber-700 to-sky-700 pt-1.5 pb-0.5 mb-3 relative z-10 serif-heading">Tino Pai Rawa Atu!</h2>
+            <p class="text-lg sm:text-xl font-semibold text-slate-700 mb-7 relative z-10">You completed Kākāpō's Advanced Energy &amp; Infrastructure Journey! You are a certified Aotearoa Junior Infrastructure Engineer and Kaitiaki.</p>
+            <button id="btn-restart" class="game-btn bg-amber-500 hover:bg-amber-400 text-white font-extrabold text-2xl py-4 px-8 rounded-full border-4 border-white w-full shadow-xl relative z-10">Play Journey Again!</button>
+        </div>
+    </div>
+
+    <!-- EDUCATOR MODAL (Sweller CLT Citations + Single-Voice Selector, Active Badge & Test Read-Aloud) -->
+    <div id="modal-educator" class="absolute inset-0 bg-slate-900/65 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto p-3">
+        <div class="bg-white p-6 sm:p-9 rounded-3xl shadow-2xl border-8 border-amber-500 max-w-3xl w-full transform transition-transform scale-90 max-h-[90vh] overflow-y-auto scroll-area" id="educator-box">
+            <h2 class="text-2xl sm:text-3xl text-amber-800 pt-1 pb-0.5 mb-5 text-center serif-heading">Educator Notes: Sweller CLT, Pedagogy &amp; Audio Engine</h2>
+
+            <!-- Single-Voice New Zealand English Calibration Panel -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="text-lg sm:text-xl text-sky-900 serif-heading">🔊 Single-Voice New Zealand English Audio</h3>
+                    <span id="active-voice-badge" class="inline-block bg-white text-sky-800 border border-sky-300 rounded-full px-3 py-1 text-xs font-bold">Detecting English voice...</span>
+                </div>
+                <p class="text-sm sm:text-base text-slate-700 mb-3">
+                    Visual screens preserve authentic macron-verified Te Reo Māori kupu for cultural literacy, while the spoken audio engine uses one continuous natural English voice (prioritising <strong>en-NZ → en-AU → en-GB → en-IE/en-ZA → en-US</strong>) that translates kupu smoothly into NZ English while keeping <strong>Kākāpō</strong> accent-tuned.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+                    <select id="voice-select" class="flex-1 bg-white border-2 border-sky-300 rounded-xl px-3 py-2.5 text-sm sm:text-base font-semibold text-slate-800 focus:outline-none focus:border-sky-500" aria-label="Select Read-Aloud Voice"></select>
+                    <button id="btn-test-voice" class="game-btn bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm sm:text-base px-5 py-2.5 rounded-xl border-2 border-white shadow-md whitespace-nowrap">
+                        🔊 Test Read-Aloud
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-slate-800 space-y-4 mb-6 text-sm sm:text-base leading-relaxed">
+                <p>
+                    <strong>Kākāpō's Advanced Energy &amp; Infrastructure Journey</strong> scales <strong>50 Core Engineering Concepts across 10 progressive levels</strong> for learners aged <strong>10–12 (NZ Curriculum Levels 3–4 / Years 6–8)</strong> using Emeritus Professor John Sweller's <strong>Cognitive Load Theory (CLT)</strong> blended with experiential field scenarios:
+                </p>
+                <ul class="list-disc pl-6 space-y-2.5">
+                    <li><strong>Managing Intrinsic Load (Element Interactivity):</strong> Prompts stay crisp (18–32 words) and progress systematically from foundational systems (<em>Seed</em>, Concepts 1–10) → water, grids, materials, transport, and operations (<em>Sprout</em>, Concepts 11–30) → fibre comms, renewables, smart grids, and seismic resilience (<em>Stem</em>, Concepts 31–45) → integrated Kaitiakitanga city leadership (<em>Bloom</em>, Concepts 46–50).</li>
+                    <li><strong>Minimising Extraneous Load:</strong> Preserves the familiar, low-clutter architectural blueprint shell with macron-verified <em>Lora</em> (700) and <em>Inter</em> typography and smartphone-friendly vertical scrolling.</li>
+                    <li><strong>Optimising Germane Load (Diagnostic Field Clues &amp; Schema Takeaways):</strong> Two plausible misconceptions replace trivial distractors on every question. Incorrect choices deliver a targeted <em>Field Clue</em> guiding working memory toward the engineering mechanism; correct choices deliver a concise <em>Schema Takeaway</em>.</li>
+                </ul>
+
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 mt-4">
+                    <h3 class="text-base sm:text-lg text-amber-900 mb-2 serif-heading">Peer-Reviewed Academic References (Cognitive Load Theory)</h3>
+                    <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                        <li>
+                            <strong>Primary Modern Synthesis:</strong> Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive Architecture and Instructional Design: 20 Years Later. <em>Educational Psychology Review</em>, 31(2), 261–292.
+                            <span class="text-sky-700 break-all">https://doi.org/10.1007/s10648-019-09465-5</span>
+                        </li>
+                        <li>
+                            <strong>Foundational Framework:</strong> Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (1998). Cognitive Architecture and Instructional Design. <em>Educational Psychology Review</em>, 10(3), 251–296.
+                            <span class="text-sky-700 break-all">https://doi.org/10.1023/A:1022193728205</span>
+                        </li>
+                        <li>
+                            <strong>Original Problem-Solving Study:</strong> Sweller, J. (1988). Cognitive Load During Problem Solving: Effects on Learning. <em>Cognitive Science</em>, 12(2), 257–285.
+                            <span class="text-sky-700 break-all">https://doi.org/10.1207/s15516709cog1202_4</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <button id="btn-close-educator" class="game-btn bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-xl py-3.5 px-8 rounded-full border-4 border-white w-full text-center shadow-lg">Back to the Journey!</button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+         * 1. GAME STATE, CONCURRENCY TIMERS & AGE-CALIBRATED SPEECH PACING
+         * ========================================================================= */
+        const GameState = {
+            unlockedLevel: 1,
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            isTransitioning: false
+        };
+
+        let levelTransitionTimer = null;
+        let loadingFadeTimer = null;
+
+        // Playbook Lesson 4 & Gold Master Pacing (Ages 10-12: Normal 0.96x / Steady 0.84x / Brisk 1.08x)
+        const SpeechPacing = {
+            modes: [
+                { rate: 0.96, pauseMs: 260, label: 'Normal', icon: '🗣️', title: 'Voice Speed: Normal 0.96x (Default for Ages 10–12)' },
+                { rate: 0.84, pauseMs: 380, label: 'Steady', icon: '🐢', title: 'Voice Speed: Steady 0.84x (Careful engineering pace)' },
+                { rate: 1.08, pauseMs: 200, label: 'Brisk', icon: '⚡', title: 'Voice Speed: Brisk 1.08x (Fluent pace)' }
+            ],
+            currentIndex: 0,
+            get current() { return this.modes[this.currentIndex]; },
+            cycle() {
+                this.currentIndex = (this.currentIndex + 1) % this.modes.length;
+                return this.current;
+            }
+        };
+
+        /* =========================================================================
+         * 2. TONE.JS AUDIO ENGINE (92 BPM CALM LOOP, FULL TRY/CATCH PROTECTION)
+         * ========================================================================= */
+        const SoundManager = {
+            isMusicPlaying: false,
+            initialized: false,
+            bgMusic: null,
+            bgParts: [],
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            init() {
+                if (this.initialized) return;
+                try {
+                    if (typeof Tone === 'undefined') return;
+
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.1, sustain: 0, release: 0.1 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -12;
+
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.04, decay: 0.28, sustain: 0.2, release: 0.9 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -10;
+
+                    this.errorSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.05,
+                        octaves: 2,
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.25, sustain: 0, release: 0.2 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -9;
+
+                    this.bgMusic = new Tone.Synth({
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.2, decay: 0.3, sustain: 0.2, release: 1 }
+                    }).toDestination();
+                    this.bgMusic.volume.value = -25;
+
+                    const melodies = [
+                        [
+                            { time: '0:0:0', note: 'C4', dur: '4n' },
+                            { time: '0:1:0', note: 'E4', dur: '4n' },
+                            { time: '0:2:0', note: 'G4', dur: '2n' }
+                        ],
+                        [
+                            { time: '0:0:0', note: 'F4', dur: '4n' },
+                            { time: '0:1:0', note: 'A4', dur: '4n' },
+                            { time: '0:2:0', note: 'G4', dur: '2n' }
+                        ]
+                    ];
+
+                    this.bgParts = melodies.map(mel => {
+                        const part = new Tone.Part((time, value) => {
+                            try {
+                                if (this.bgMusic) {
+                                    this.bgMusic.triggerAttackRelease(value.note, value.dur, time);
+                                }
+                            } catch (e) { /* graceful degradation */ }
+                        }, mel);
+                        part.loop = true;
+                        part.loopEnd = '1m';
+                        return part;
+                    });
+
+                    Tone.Transport.loop = true;
+                    Tone.Transport.loopEnd = '8m';
+                    this.bgParts[0].start('0m').stop('4m');
+                    this.bgParts[1].start('4m').stop('8m');
+                    Tone.Transport.bpm.value = 92;
+                    this.initialized = true;
+                } catch (err) {
+                    console.warn('Tone.js init skipped:', err);
+                }
+            },
+
+            playClick() {
+                try {
+                    if (this.isMusicPlaying && this.uiSynth && Tone.context && Tone.context.state === 'running') {
+                        this.uiSynth.triggerAttackRelease('A5', '32n');
+                    }
+                } catch (err) { /* safe fallback */ }
+            },
+
+            playSuccess() {
+                try {
+                    if (this.isMusicPlaying && this.fxSynth && Tone.context && Tone.context.state === 'running') {
+                        const now = Tone.now();
+                        this.fxSynth.triggerAttackRelease(['C4', 'E4', 'G4', 'C5'], '8n', now);
+                    }
+                } catch (err) { /* safe fallback */ }
+            },
+
+            playError() {
+                try {
+                    if (this.isMusicPlaying && this.errorSynth && Tone.context && Tone.context.state === 'running') {
+                        this.errorSynth.triggerAttackRelease('C2', '8n');
+                    }
+                } catch (err) { /* safe fallback */ }
+            },
+
+            async toggleMusic() {
+                try {
+                    if (typeof Tone === 'undefined') return;
+                    if (!this.initialized) {
+                        await Tone.start();
+                        this.init();
+                    }
+                    const btn = document.getElementById('btn-music');
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        if (btn) {
+                            btn.classList.remove('bg-sky-700');
+                            btn.classList.add('bg-sky-600');
+                        }
+                        this.isMusicPlaying = false;
+                    } else {
+                        await Tone.start();
+                        Tone.Transport.start();
+                        if (btn) {
+                            btn.classList.remove('bg-sky-600');
+                            btn.classList.add('bg-sky-700');
+                        }
+                        this.isMusicPlaying = true;
+                    }
+                } catch (err) {
+                    console.warn('Tone.js toggle blocked by browser policy:', err);
+                }
+            }
+        };
+
+        /* =========================================================================
+         * 3. SINGLE-VOICE NEW ZEALAND ENGLISH AUDIO ENGINE (GOLD MASTER STANDARD)
+         * ========================================================================= */
+        let currentVoice = null;
+        let availableEnglishVoices = [];
+        let manualVoiceOverride = false;
+        let activeHighlightEl = null;
+
+        function isNonRhoticVoice(voice) {
+            if (!voice || !voice.lang) return true;
+            const lang = voice.lang.replace('_', '-').toLowerCase();
+            return lang.startsWith('en-nz') || lang.startsWith('en-au') || lang.startsWith('en-gb') || lang.startsWith('en-za');
+        }
+
+        function scoreVoiceForAotearoa(voice) {
+            const lang = (voice.lang || '').replace('_', '-').toLowerCase();
+            const name = (voice.name || '').toLowerCase();
+            let score = 0;
+
+            // Exact Gold Master regional hierarchy: NZ (+100) -> AU (+80) -> GB (+65) -> IE/ZA (+50) -> US (+30)
+            if (lang.startsWith('en-nz')) score += 100;
+            else if (lang.startsWith('en-au')) score += 80;
+            else if (lang.startsWith('en-gb')) score += 65;
+            else if (lang.startsWith('en-ie') || lang.startsWith('en-za')) score += 50;
+            else if (lang.startsWith('en-us')) score += 30;
+            else if (lang.startsWith('en')) score += 10;
+
+            // Warm natural female English voice priority
+            const preferredFemale = [
+                'molly', 'aria', 'natasha', 'sonia', 'libby', 'karen',
+                'catherine', 'hazel', 'samantha', 'hayley', 'serena',
+                'moira', 'fiona', 'google uk english female'
+            ];
+            if (preferredFemale.some(n => name.includes(n))) score += 35;
+            if (name.includes('female') || name.includes('natural') || name.includes('neural')) score += 20;
+            if (/\bmale\b/.test(name) && !name.includes('female')) score -= 35;
+
+            return score;
+        }
+
+        function updateActiveVoiceBadge() {
+            const badge = document.getElementById('active-voice-badge');
+            if (!badge) return;
+            if (currentVoice) {
+                badge.textContent = `Active: ${currentVoice.name} (${currentVoice.lang})`;
+            } else {
+                badge.textContent = 'Active: Default Browser English Voice';
+            }
+        }
+
+        function populateVoiceSelector() {
+            const select = document.getElementById('voice-select');
+            if (!select) return;
+            select.innerHTML = '';
+
+            if (!availableEnglishVoices.length) {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = 'Default Browser English Voice';
+                select.appendChild(opt);
+                updateActiveVoiceBadge();
+                return;
+            }
+
+            availableEnglishVoices.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.voiceURI;
+                opt.textContent = `${v.name} (${v.lang})`;
+                if (currentVoice && v.voiceURI === currentVoice.voiceURI) {
+                    opt.selected = true;
+                }
+                select.appendChild(opt);
+            });
+
+            updateActiveVoiceBadge();
+        }
+
+        function loadVoices() {
+            try {
+                if (!('speechSynthesis' in window)) return;
+                const allVoices = window.speechSynthesis.getVoices();
+                if (!allVoices || !allVoices.length) return;
+
+                availableEnglishVoices = allVoices
+                    .filter(v => (v.lang || '').toLowerCase().startsWith('en'))
+                    .sort((a, b) => scoreVoiceForAotearoa(b) - scoreVoiceForAotearoa(a));
+
+                if (manualVoiceOverride && currentVoice) {
+                    const match = availableEnglishVoices.find(v => v.voiceURI === currentVoice.voiceURI);
+                    if (match) currentVoice = match;
+                } else if (availableEnglishVoices.length) {
+                    currentVoice = availableEnglishVoices[0];
+                }
+
+                populateVoiceSelector();
+            } catch (err) {
+                console.warn('loadVoices skipped:', err);
+            }
+        }
+
+        try {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = loadVoices;
+                loadVoices();
+            }
+        } catch (err) {
+            console.warn('speechSynthesis init skipped:', err);
+        }
+
+        // Complete Te Reo Māori -> Natural NZ English spoken dictionary (sorted longest-key-first at runtime)
+        const englishSpokenMapRaw = [
+            ['Aotearoa New Zealand', 'New Zealand'],
+            ['environmental Kaitiakitanga', 'environmental guardianship'],
+            ['Te Whanganui-a-Tara', 'Wellington'],
+            ['Tino Pai Rawa Atu', 'Outstanding work'],
+            ['Te Mana o te Wai', 'the Health of the Water principle'],
+            ['Tāmaki Makaurau', 'Auckland'],
+            ['young Kaitiaki', 'young guardians'],
+            ['Kaitiakitanga', 'environmental guardianship'],
+            ['mana whenua', 'local land guardians'],
+            ['Papatūānuku', 'Earth Mother'],
+            ['Pīwakawaka', 'fantail'],
+            ['Aotearoa', 'New Zealand'],
+            ['Kaitiaki', 'Guardian'],
+            ['Te Papa', "New Zealand's national museum"],
+            ['Kia ora', 'Hello'],
+            ['Ka pai', 'Well done'],
+            ['Kekeno', 'New Zealand fur seal'],
+            ['Takahē', 'Takahe bird'],
+            ['Māori', 'Maori'],
+            ['Taupō', 'Taupo'],
+            ['Whio', 'blue duck'],
+            ['Ruru', 'morepork owl'],
+            ['Tūī', 'tui bird']
+        ];
+
+        const englishSpokenMap = [...englishSpokenMapRaw].sort((a, b) => b[0].length - a[0].length);
+
+        // Engineering & Energy Acronym Expansions for clean single-voice cadence
+        const engineeringAcronymMap = [
+            [/\bkm\/h\b/g, 'kilometres per hour'],
+            [/\bHVDC\b/g, 'high-voltage direct current'],
+            [/\bLEDs\b/g, 'L E D lights'],
+            [/\bLED\b/g, 'L E D'],
+            [/\bEVs\b/g, 'electric vehicles'],
+            [/\bEV\b/g, 'electric vehicle'],
+            [/\bUV\b/g, 'U V'],
+            [/\bCLT\b/g, 'Cognitive Load Theory'],
+            [/\bNZC\b/g, 'New Zealand Curriculum'],
+            [/\bQA\b/g, 'quality assurance']
+        ];
+
+        function sanitizeForSpeech(text) {
+            if (!text) return '';
+            // Normalize curly apostrophes so contractions & possessives stay intact
+            let safeText = text.replace(/[’‘]/g, "'");
+
+            // 1. Flagship Exception: Accent-tuned pronunciation for Kākāpō
+            const kakapoSpoken = isNonRhoticVoice(currentVoice) ? 'Kaarkaarpaw' : 'Kaahkaahpoh';
+            safeText = safeText.replace(/(^|[^a-zA-ZāēīōūĀĒĪŌŪ])Kākāpō(?=[^a-zA-ZāēīōūĀĒĪŌŪ]|$)/gi, `$1${kakapoSpoken}`);
+
+            // 2. Translate Te Reo Māori kupu & phrases (longest-key-first with Unicode macron boundaries)
+            for (const [kupu, english] of englishSpokenMap) {
+                const escaped = kupu.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                safeText = safeText.replace(
+                    new RegExp(`(^|[^a-zA-ZāēīōūĀĒĪŌŪ])(${escaped})(?=[^a-zA-ZāēīōūĀĒĪŌŪ]|$)`, 'gi'),
+                    `$1${english}`
+                );
+            }
+
+            // 3. Expand Energy & Infrastructure acronyms cleanly
+            for (const [regex, replacement] of engineeringAcronymMap) {
+                safeText = safeText.replace(regex, replacement);
+            }
+
+            // 4. Post-substitution English article agreement & punctuation prosody cleanup
+            safeText = safeText
+                .replace(/\b(a|A)n\s+(New Zealand|Guardian|fantail|blue duck|morepork owl|Well done|local land guardians)/g, '$1 $2')
+                .replace(/\b(a|A)\s+(environmental|Earth Mother|Outstanding|electric)/g, '$1n $2')
+                .replace(/\bthe\s+the\s+/gi, 'the ')
+                .replace(/\s*[—–;•]\s*/g, ', ')
+                .replace(/(^|[^a-zA-Z])'([^']+)'(?=[^a-zA-Z]|$)/g, '$1$2')
+                .replace(/\s{2,}/g, ' ');
+
+            return safeText.trim();
+        }
+
+        let activeUtterance = null;
+        let speechTimeout = null;
+        let speechFallbackTimer = null;
+        let currentSpeechSession = 0;
+
+        function clearActiveHighlight() {
+            if (activeHighlightEl) {
+                activeHighlightEl.classList.remove('tts-active');
+                activeHighlightEl = null;
+            }
+            const box = document.getElementById('instruction-box');
+            if (box) box.classList.remove('tts-active');
+        }
+
+        function stopSpeech() {
+            currentSpeechSession++;
+            if (speechTimeout) {
+                clearTimeout(speechTimeout);
+                speechTimeout = null;
+            }
+            if (speechFallbackTimer) {
+                clearTimeout(speechFallbackTimer);
+                speechFallbackTimer = null;
+            }
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            } catch (err) { /* graceful degradation */ }
+            clearActiveHighlight();
+            activeUtterance = null;
+        }
+
+        function speak(text, onEndCallback = null, highlightEl = null) {
+            if (!('speechSynthesis' in window)) {
+                if (typeof onEndCallback === 'function') setTimeout(onEndCallback, 1200);
+                return;
+            }
+
+            stopSpeech();
+            const sessionId = currentSpeechSession;
+
+            speechTimeout = setTimeout(() => {
+                if (sessionId !== currentSpeechSession) return;
+                if (!currentVoice) loadVoices();
+                try {
+                    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                } catch (err) { /* ignore */ }
+
+                const cleanText = sanitizeForSpeech(text);
+                const rawChunks = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+                const chunks = rawChunks.map(c => c.trim()).filter(Boolean);
+                const pacing = SpeechPacing.current;
+                let callbackFired = false;
+
+                const targetEl = highlightEl || (GameState.currentScreen === 'level' ? document.getElementById('instruction-box') : null);
+
+                const finishAll = () => {
+                    if (sessionId !== currentSpeechSession) return;
+                    if (speechFallbackTimer) {
+                        clearTimeout(speechFallbackTimer);
+                        speechFallbackTimer = null;
+                    }
+                    clearActiveHighlight();
+                    activeUtterance = null;
+                    if (!callbackFired && typeof onEndCallback === 'function') {
+                        callbackFired = true;
+                        onEndCallback();
+                    }
+                };
+
+                if (typeof onEndCallback === 'function') {
+                    const wordCount = cleanText.split(/\s+/).length;
+                    const msPerWord = Math.round(480 / pacing.rate);
+                    const totalPauseMs = Math.max(0, chunks.length - 1) * pacing.pauseMs;
+                    const estimatedDurationMs = Math.max(2500, wordCount * msPerWord + totalPauseMs + 1100);
+                    speechFallbackTimer = setTimeout(finishAll, estimatedDurationMs);
+                }
+
+                let chunkIndex = 0;
+                const speakNextChunk = () => {
+                    if (sessionId !== currentSpeechSession) return;
+                    if (chunkIndex >= chunks.length) {
+                        finishAll();
+                        return;
+                    }
+
+                    try {
+                        const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+                        activeUtterance = utterance;
+                        if (currentVoice) utterance.voice = currentVoice;
+
+                        utterance.rate = pacing.rate;
+                        utterance.pitch = 1.02;
+
+                        if (targetEl && chunkIndex === 0) {
+                            utterance.onstart = () => {
+                                if (sessionId === currentSpeechSession) {
+                                    clearActiveHighlight();
+                                    activeHighlightEl = targetEl;
+                                    targetEl.classList.add('tts-active');
+                                }
+                            };
+                        }
+
+                        utterance.onend = () => {
+                            if (sessionId !== currentSpeechSession) return;
+                            chunkIndex++;
+                            if (chunkIndex < chunks.length) {
+                                speechTimeout = setTimeout(speakNextChunk, pacing.pauseMs);
+                            } else {
+                                finishAll();
+                            }
+                        };
+
+                        utterance.onerror = () => {
+                            if (sessionId !== currentSpeechSession) return;
+                            finishAll();
+                        };
+
+                        window.speechSynthesis.speak(utterance);
+                    } catch (err) {
+                        finishAll();
+                    }
+                };
+
+                speakNextChunk();
+            }, 45);
+        }
+
+        /* =========================================================================
+         * 4. CORE 50 CONCEPTS (10 LEVELS x 5 SCENARIOS, AGES 10-12, SWELLER CLT)
+         * ========================================================================= */
+        const levelsData = [
+            {
+                id: 1,
+                title: '1. Seed: Urban Systems',
+                icon: '🏙️',
+                subject: 'Core City Networks (1–5)',
+                characterId: 'svg-kakapo',
+                questions: [
+                    {
+                        conceptId: 1,
+                        conceptTitle: 'Interdependent Urban Systems',
+                        instruction: 'While mapping a new suburb in Aotearoa with Kākāpō, how do urban planners best describe how a modern city actually functions?',
+                        visualHTML: '<div class="text-7xl">🏙️</div>',
+                        options: [
+                            'An interdependent system where transport, energy, water, and housing rely on each other daily',
+                            'A collection of independent buildings that each generate and store all their own utilities',
+                            'A fixed layout of streets that rarely needs upgrading once houses are built'
+                        ],
+                        correctAnswer: 'An interdependent system where transport, energy, water, and housing rely on each other daily',
+                        hint: 'Think about what happens to schools, hospitals, and traffic lights if just one utility stops working.',
+                        successMsg: 'Ka pai! Cities operate as interdependent systems—every service depends on reliable energy, water, and transport links.'
+                    },
+                    {
+                        conceptId: 2,
+                        conceptTitle: 'Core Civil Infrastructure',
+                        instruction: 'Your council budget separates parks from essential civil infrastructure. Which group of assets forms the core structural infrastructure of a town?',
+                        visualHTML: '<div class="text-7xl">🌉</div>',
+                        options: [
+                            'Roads, bridges, water mains, stormwater drains, and electrical distribution lines',
+                            'Private shopping malls, household furniture, and family vehicles',
+                            'Only tall office towers and apartment blocks built above ground'
+                        ],
+                        correctAnswer: 'Roads, bridges, water mains, stormwater drains, and electrical distribution lines',
+                        hint: 'Focus on the shared public networks—both above and below ground—that keep the whole community running.',
+                        successMsg: 'Ka pai! Civil infrastructure is the shared physical backbone that moves people, water, waste, and energy safely.'
+                    },
+                    {
+                        conceptId: 3,
+                        conceptTitle: 'Electrical Energy Demand',
+                        instruction: 'At 6 pm in winter, heaters, ovens, and street lights switch on together across town. What makes all these devices perform work simultaneously?',
+                        visualHTML: '<div class="text-7xl">⚡</div>',
+                        options: [
+                            'Electrical energy flowing continuously through a balanced circuit from generators to homes',
+                            'Static electricity stored inside wall plaster until a switch is flicked',
+                            'Compressed air pushed through the wiring whenever appliances turn on'
+                        ],
+                        correctAnswer: 'Electrical energy flowing continuously through a balanced circuit from generators to homes',
+                        hint: 'Electricity must travel in a continuous loop from power stations to match real-time demand.',
+                        successMsg: 'Spot on! Electrical energy delivers continuous power through closed circuits, requiring supply to match peak evening demand.'
+                    },
+                    {
+                        conceptId: 4,
+                        conceptTitle: 'Circuit Switching Control',
+                        instruction: 'You flick a classroom light switch and the LED panels glow instantly. What physical change did that switch just make inside the circuit?',
+                        visualHTML: '<div class="text-7xl">💡</div>',
+                        options: [
+                            'It closed a conductive gap so electric current could complete its loop through the lights',
+                            'It created brand-new electricity inside the plastic switch plate',
+                            'It drained stored light energy out of the ceiling panels'
+                        ],
+                        correctAnswer: 'It closed a conductive gap so electric current could complete its loop through the lights',
+                        hint: 'Switches do not make electricity—they act like drawbridges that open or close a conductive pathway.',
+                        successMsg: 'Ka pai! A switch simply closes or breaks the circuit path, safely controlling when electric current flows.'
+                    },
+                    {
+                        conceptId: 5,
+                        conceptTitle: 'Pressurised Water Supply',
+                        instruction: 'When you turn on a kitchen tap on the second floor of a building, why does clean potable water flow upward out of the spout?',
+                        visualHTML: '<div class="text-7xl">🚰</div>',
+                        options: [
+                            'Water mains are kept under controlled pressure using elevated reservoirs and electric pumps',
+                            'The tap handle creates a strong vacuum that sucks water up from the ground',
+                            'Rainwater runs directly from the roof gutters straight into the kitchen pipes'
+                        ],
+                        correctAnswer: 'Water mains are kept under controlled pressure using elevated reservoirs and electric pumps',
+                        hint: 'Think about how gravity from hilltop tanks or mechanical pumps pushes water uphill through sealed pipes.',
+                        successMsg: 'Excellent! Gravity from high reservoirs and booster pumps pressurise water mains so clean water reaches every storey.'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: '2. Seed: Wires, Pipes & Safety',
+                icon: '👷',
+                subject: 'Distribution & Protection (6–10)',
+                characterId: 'svg-kekeno',
+                questions: [
+                    {
+                        conceptId: 6,
+                        conceptTitle: 'Low-Resistance Conductors',
+                        instruction: 'Electricians run copper and aluminium cables through suburbs to deliver power. Why are these metals chosen for distribution wires?',
+                        visualHTML: '<div class="text-7xl">🔌</div>',
+                        options: [
+                            'They have low electrical resistance, allowing current to travel efficiently with less heat loss',
+                            'They block electricity from escaping so no insulation is ever required',
+                            'They attract lightning bolts to recharge the neighbourhood grid'
+                        ],
+                        correctAnswer: 'They have low electrical resistance, allowing current to travel efficiently with less heat loss',
+                        hint: 'Good conductors let electrons move easily without wasting energy as unwanted heat.',
+                        successMsg: 'Ka pai! Copper and aluminium are low-resistance conductors that carry electrical current efficiently over long distances.'
+                    },
+                    {
+                        conceptId: 7,
+                        conceptTitle: 'Buried Water Mains',
+                        instruction: 'While inspecting a street trench, you see thick water pipes buried over a metre underground. Why do engineers bury water mains instead of laying them on footpaths?',
+                        visualHTML: '<div class="text-7xl">🚿</div>',
+                        options: [
+                            'Soil shields pipes from vehicle impacts, frost damage, and accidental tampering',
+                            'Water only flows uphill when pipes are surrounded by dark soil',
+                            'Burying pipes makes leaks impossible so maintenance is never needed'
+                        ],
+                        correctAnswer: 'Soil shields pipes from vehicle impacts, frost damage, and accidental tampering',
+                        hint: 'Consider what heavy trucks, winter frosts, and harsh sunlight would do to exposed pipes on the surface.',
+                        successMsg: 'Spot on! Underground trenches protect pressurised water mains from traffic loads, freezing temperatures, and UV wear.'
+                    },
+                    {
+                        conceptId: 8,
+                        conceptTitle: 'Road Sub-Base Load Distribution',
+                        instruction: 'A quiet residential lane is being upgraded for heavy freight trucks. Why must engineers build a deep, layered road foundation beneath the surface?',
+                        visualHTML: '<div class="text-7xl">🛣️</div>',
+                        options: [
+                            'Compacted gravel layers spread heavy axle loads so the soil beneath does not sink or rut',
+                            'Deep layers make the road louder so pedestrians can hear trucks approaching',
+                            'Thick paint on top is enough to stop trucks from crushing soft mud'
+                        ],
+                        correctAnswer: 'Compacted gravel layers spread heavy axle loads so the soil beneath does not sink or rut',
+                        hint: 'Think about wearing snowshoes—spreading heavy weight over a wider base prevents sinking into soft ground.',
+                        successMsg: 'Well reasoned! Multi-layered road foundations distribute massive truck weights evenly into the ground, preventing ruts and potholes.'
+                    },
+                    {
+                        conceptId: 9,
+                        conceptTitle: 'Engineering Responsibility',
+                        instruction: 'Before a new bridge opens in Aotearoa, civil and electrical engineers test every beam, bolt, and cable. What is their primary professional responsibility?',
+                        visualHTML: '<div class="text-7xl">👷</div>',
+                        options: [
+                            'Ensuring public safety, structural reliability, and environmental care over the asset lifecycle',
+                            'Building the structure as cheaply as possible even if materials wear out quickly',
+                            'Designing monuments that look artistic without calculating weight limits'
+                        ],
+                        correctAnswer: 'Ensuring public safety, structural reliability, and environmental care over the asset lifecycle',
+                        hint: 'Ask what matters most when thousands of people trust a bridge or power line every single day.',
+                        successMsg: 'Ka pai! Engineers apply maths, physics, and safety margins so public infrastructure stays safe for decades.'
+                    },
+                    {
+                        conceptId: 10,
+                        conceptTitle: 'High-Voltage Line Safety',
+                        instruction: 'After a storm, a power line hangs low across a wet driveway. Why must you stay well back and call emergency services instead of moving it with a wooden stick?',
+                        visualHTML: '<div class="text-7xl">⚠️</div>',
+                        options: [
+                            'High-voltage electricity can travel through damp wood and wet ground, causing fatal shock',
+                            "Touching the wire will only switch off the neighbour's internet router",
+                            'Power lines automatically turn off the moment they touch the pavement'
+                        ],
+                        correctAnswer: 'High-voltage electricity can travel through damp wood and wet ground, causing fatal shock',
+                        hint: 'High voltage can energise moisture in wood and soil—always treat fallen lines as live.',
+                        successMsg: 'Crucial safety knowledge! Damp materials and wet ground conduct high-voltage current, so always stay well clear of downed lines.'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: '3. Sprout: Water & The Grid',
+                icon: '💧',
+                subject: 'Catchments to Substations (11–15)',
+                characterId: 'svg-kiwi',
+                questions: [
+                    {
+                        conceptId: 11,
+                        conceptTitle: 'Catchment Reservoirs',
+                        instruction: 'During a dry summer in Aotearoa, a city still has reliable drinking water. How does a catchment reservoir protect a town during drought?',
+                        visualHTML: '<div class="text-7xl">🏞️</div>',
+                        options: [
+                            'It stores surplus winter rainfall in a large basin to supply steady water during dry months',
+                            'It manufactures brand-new water molecules using underground heaters',
+                            'It pulls salty ocean water straight into household taps without treatment'
+                        ],
+                        correctAnswer: 'It stores surplus winter rainfall in a large basin to supply steady water during dry months',
+                        hint: 'Think of a reservoir like a seasonal savings account for rainwater.',
+                        successMsg: 'Ka pai! Reservoirs buffer seasonal rainfall changes by storing abundant winter runoff for dry summer demand.'
+                    },
+                    {
+                        conceptId: 12,
+                        conceptTitle: 'Potable Water Treatment',
+                        instruction: 'Raw river water often looks clear, yet councils send it through a water treatment plant before drinking. What hidden risks does treatment remove?',
+                        visualHTML: '<div class="text-7xl">🧼</div>',
+                        options: [
+                            'Fine sediment and microscopic pathogens like bacteria and protozoa that cause illness',
+                            'Dissolved oxygen that makes water taste fresh',
+                            'Only large floating leaves and sticks that can be caught with a net'
+                        ],
+                        correctAnswer: 'Fine sediment and microscopic pathogens like bacteria and protozoa that cause illness',
+                        hint: 'Even crystal-clear stream water can carry invisible microorganisms from upstream catchments.',
+                        successMsg: 'Great thinking! Filtration and disinfection (such as UV light or chlorine) eliminate invisible pathogens so tap water is safe.'
+                    },
+                    {
+                        conceptId: 13,
+                        conceptTitle: 'Wastewater Reticulation',
+                        instruction: 'After soapy water swirls down your school sink, where does the wastewater pipe carry it next?',
+                        visualHTML: '<div class="text-7xl">🌀</div>',
+                        options: [
+                            'To a wastewater treatment plant where solids and pollutants are removed before safe discharge',
+                            'Directly into the nearest stormwater gutter and straight onto the beach',
+                            'Back into the drinking-water tank on the school roof immediately'
+                        ],
+                        correctAnswer: 'To a wastewater treatment plant where solids and pollutants are removed before safe discharge',
+                        hint: 'Soapy and dirty indoor water needs biological and mechanical cleaning before returning to nature.',
+                        successMsg: 'Ka pai! Wastewater networks carry indoor greywater and sewage to treatment plants, protecting rivers and coastal ecosystems.'
+                    },
+                    {
+                        conceptId: 14,
+                        conceptTitle: 'Turbine-Generator Conversion',
+                        instruction: 'In a hydroelectric or geothermal power station, what is the core energy conversion that produces electricity for the grid?',
+                        visualHTML: '<div class="text-7xl">🏭</div>',
+                        options: [
+                            'Moving water or steam spins a turbine connected to a generator, converting motion into electricity',
+                            'Giant batteries buried inside the station slowly leak charge into power lines',
+                            'Solar panels inside dark concrete rooms absorb heat from the walls'
+                        ],
+                        correctAnswer: 'Moving water or steam spins a turbine connected to a generator, converting motion into electricity',
+                        hint: 'Nearly all major power stations rely on spinning magnets inside copper coils.',
+                        successMsg: 'Spot on! Spinning turbines turn kinetic energy from water, steam, or wind into electrical energy inside generators.'
+                    },
+                    {
+                        conceptId: 15,
+                        conceptTitle: 'Interconnected National Grid',
+                        instruction: "Aotearoa's National Grid links South Island hydro stations to North Island cities via HVDC links. Why is a connected grid more reliable than isolated town generators?",
+                        visualHTML: '<div class="text-7xl">🕸️</div>',
+                        options: [
+                            'Power can be rerouted from other regions if one station stops or local demand spikes',
+                            'Connected grids eliminate the need for transformers or substations',
+                            'Electricity travels slower on a national grid so wires never warm up'
+                        ],
+                        correctAnswer: 'Power can be rerouted from other regions if one station stops or local demand spikes',
+                        hint: 'Think about sharing backup power across many regions when a single power station goes offline for maintenance.',
+                        successMsg: 'Excellent! An interconnected National Grid balances supply and demand across Aotearoa, providing resilience when one plant is offline.'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: '4. Sprout: Materials & Spans',
+                icon: '🗼',
+                subject: 'Structural Engineering (16–20)',
+                characterId: 'svg-huntaway',
+                questions: [
+                    {
+                        conceptId: 16,
+                        conceptTitle: 'Transmission Pylon Clearance',
+                        instruction: 'High-voltage transmission lines cross rural hills on tall steel pylons instead of short wooden poles. Why are pylons built so tall?',
+                        visualHTML: '<div class="text-7xl">🗼</div>',
+                        options: [
+                            'To maintain a safe air-insulation gap above trees, machinery, and people underneath',
+                            'To catch stronger winds so the wires sway and generate extra electricity',
+                            'To make the wires closer to clouds so rain cleans the metal faster'
+                        ],
+                        correctAnswer: 'To maintain a safe air-insulation gap above trees, machinery, and people underneath',
+                        hint: 'High-voltage electricity can arc across short air gaps—height keeps the ground safe.',
+                        successMsg: 'Ka pai! Tall pylons provide essential vertical clearance and air insulation for high-voltage transmission lines.'
+                    },
+                    {
+                        conceptId: 17,
+                        conceptTitle: 'Concrete Hydration Chemistry',
+                        instruction: 'A crew pours wet grey concrete for a new coastal seawall. What causes concrete to harden into rock-solid material over the following days?',
+                        visualHTML: '<div class="text-7xl">🧱</div>',
+                        options: [
+                            'A chemical reaction called hydration between cement and water that binds sand and gravel',
+                            'The water simply evaporating into the air like mud drying in the sun',
+                            'Freezing temperatures locking the wet gravel into solid ice'
+                        ],
+                        correctAnswer: 'A chemical reaction called hydration between cement and water that binds sand and gravel',
+                        hint: 'Concrete can even cure underwater because cement reacts chemically with water rather than just drying out.',
+                        successMsg: 'Brilliant science! Cement hydrates chemically with water to form microscopic crystals that lock aggregate into strong stone.'
+                    },
+                    {
+                        conceptId: 18,
+                        conceptTitle: 'Flexible Asphalt Pavements',
+                        instruction: 'Highway engineers frequently choose hot-mix asphalt over rigid concrete slabs for busy motorways. What key performance advantage does asphalt offer?',
+                        visualHTML: '<div class="text-7xl">🛣️</div>',
+                        options: [
+                            'Its bitumen binder stays slightly flexible, giving a smoother, quieter ride that is faster to resurface',
+                            'It never softens in extreme heat and never needs maintenance',
+                            'It is completely transparent so drivers can see underground pipes'
+                        ],
+                        correctAnswer: 'Its bitumen binder stays slightly flexible, giving a smoother, quieter ride that is faster to resurface',
+                        hint: 'Think about tyre grip, road noise, and how quickly crews can reopen a resurfaced motorway lane.',
+                        successMsg: 'Spot on! Asphalt combines crushed stone with flexible bitumen for strong tyre friction, lower noise, and rapid resurfacing.'
+                    },
+                    {
+                        conceptId: 19,
+                        conceptTitle: 'Reinforced Concrete & Tension',
+                        instruction: 'Concrete is super strong when squeezed, yet skyscrapers and highway bridges embed steel reinforcing bars inside it. Why do engineers pair steel with concrete?',
+                        visualHTML: '<div class="text-7xl">🏢</div>',
+                        options: [
+                            'Steel resists stretching and bending forces (tension) that would otherwise crack plain concrete',
+                            'Steel makes the building heavier so wind cannot blow the roof away',
+                            'Steel absorbs rainwater so the concrete stays permanently wet'
+                        ],
+                        correctAnswer: 'Steel resists stretching and bending forces (tension) that would otherwise crack plain concrete',
+                        hint: 'Concrete handles compression well, but think about what happens when a beam bends or stretches.',
+                        successMsg: "Ka pai! Reinforced concrete unites concrete's compressive strength with steel's tensile strength to resist bending and snapping."
+                    },
+                    {
+                        conceptId: 20,
+                        conceptTitle: 'Bridge Load Paths',
+                        instruction: 'When a fully loaded logging truck crosses an arch or truss bridge, where does the bridge safely transfer all that downward weight?',
+                        visualHTML: '<div class="text-7xl">🌉</div>',
+                        options: [
+                            'Through the bridge deck and structural supports down into deep foundations in the ground',
+                            'Into the river water directly beneath the middle of the bridge',
+                            'Upward into the air around the bridge railings'
+                        ],
+                        correctAnswer: 'Through the bridge deck and structural supports down into deep foundations in the ground',
+                        hint: 'Every load on a bridge must follow a continuous load path into solid earth or bedrock.',
+                        successMsg: 'Excellent engineering! Bridges channel heavy live loads through arches, trusses, or cables safely down into grounded piers and abutments.'
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: '5. Sprout: Mobility & Gateways',
+                icon: '🚦',
+                subject: 'Transport Corridors (21–25)',
+                characterId: 'svg-kea',
+                questions: [
+                    {
+                        conceptId: 21,
+                        conceptTitle: 'Mountain Tunnel Engineering',
+                        instruction: 'Engineers need to connect two valleys separated by a steep, fragile mountain range. Why might they bore a lined tunnel instead of zigzagging a road over the peak?',
+                        visualHTML: '<div class="text-7xl">⛰️</div>',
+                        options: [
+                            'A tunnel creates a shorter, flatter route that saves fuel and protects alpine slopes from landslides',
+                            'Tunnels are always cheaper to dig than painting lines on a flat road',
+                            'Mountain rock is hollow inside so machines do not need to remove soil'
+                        ],
+                        correctAnswer: 'A tunnel creates a shorter, flatter route that saves fuel and protects alpine slopes from landslides',
+                        hint: 'Compare climbing steep, icy switchbacks with driving a level, sheltered path straight through.',
+                        successMsg: 'Ka pai! Tunnels shorten travel times, reduce steep-grade fuel use, and shelter traffic from alpine weather and rockfalls.'
+                    },
+                    {
+                        conceptId: 22,
+                        conceptTitle: 'Adaptive Traffic Signals',
+                        instruction: 'Modern city traffic lights use road sensors and central computers rather than simple fixed timers. How do adaptive traffic signals improve an intersection?',
+                        visualHTML: '<div class="text-7xl">🚦</div>',
+                        options: [
+                            'They detect real-time vehicle and pedestrian queues to reduce idling, delays, and collisions',
+                            'They turn all four directions green at once so everyone leaves faster',
+                            'They only operate during school holidays when roads are quiet'
+                        ],
+                        correctAnswer: 'They detect real-time vehicle and pedestrian queues to reduce idling, delays, and collisions',
+                        hint: 'Think about how sensing real traffic volume prevents cars from sitting at an empty green light.',
+                        successMsg: 'Great analysis! Adaptive signals balance competing traffic flows dynamically, cutting congestion, tailpipe emissions, and crash risk.'
+                    },
+                    {
+                        conceptId: 23,
+                        conceptTitle: 'Protected Active-Travel Design',
+                        instruction: 'A town council adds raised kerbs, dedicated cycle lanes, and pedestrian crossings along a busy school route. Why is physical separation so important in street design?',
+                        visualHTML: '<div class="text-7xl">🚶</div>',
+                        options: [
+                            'It creates predictable, protected space for walking and cycling, lowering injury risk and encouraging active travel',
+                            'It forces pedestrians to walk slower so cars can park on the grass',
+                            'It removes the need for drivers to watch the road ahead'
+                        ],
+                        correctAnswer: 'It creates predictable, protected space for walking and cycling, lowering injury risk and encouraging active travel',
+                        hint: 'Consider how safe families feel letting 10-year-olds walk or bike when they are physically separated from fast traffic.',
+                        successMsg: 'Ka pai! Separated footpaths and cycleways protect vulnerable road users and make healthy active transport a practical daily choice.'
+                    },
+                    {
+                        conceptId: 24,
+                        conceptTitle: 'Rail Rolling Efficiency',
+                        instruction: 'A single freight train can carry the same cargo as dozens of highway trucks. Why is rail transport notably more energy-efficient per tonne moved?',
+                        visualHTML: '<div class="text-7xl">🚆</div>',
+                        options: [
+                            'Hard steel wheels rolling on smooth steel rails create far less rolling friction than rubber tyres on asphalt',
+                            'Trains glide downhill in every direction across Aotearoa',
+                            'Railways do not experience any wind resistance at high speeds'
+                        ],
+                        correctAnswer: 'Hard steel wheels rolling on smooth steel rails create far less rolling friction than rubber tyres on asphalt',
+                        hint: 'Think about how much easier it is to push a heavy steel trolley on smooth tracks than a soft-tyred cart on tarmac.',
+                        successMsg: 'Spot on! Low steel-on-steel rolling resistance lets trains haul massive freight loads using significantly less energy and emissions.'
+                    },
+                    {
+                        conceptId: 25,
+                        conceptTitle: 'Intermodal Seaports',
+                        instruction: 'Because Aotearoa is an island nation, over 99% of our heavy trade volume moves through seaports. Why are standardised shipping containers crucial at modern ports?',
+                        visualHTML: '<div class="text-7xl">🚢</div>',
+                        options: [
+                            'They lock directly onto ships, gantry cranes, trains, and trucks without repacking goods at each step',
+                            'They float on their own so ships do not need engines to pull them',
+                            'They keep cargo weightless while cranes lift them onto the wharf'
+                        ],
+                        correctAnswer: 'They lock directly onto ships, gantry cranes, trains, and trucks without repacking goods at each step',
+                        hint: 'Think about how standard interlocking sizes speed up transferring cargo between ships, trains, and trucks.',
+                        successMsg: 'Ka pai! Intermodal shipping containers connect sea, rail, and road networks seamlessly, dramatically speeding up global trade.'
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: '6. Sprout: Plant, Drains & Care',
+                icon: '🚜',
+                subject: 'Operations & Maintenance (26–30)',
+                characterId: 'svg-whio',
+                questions: [
+                    {
+                        conceptId: 26,
+                        conceptTitle: 'Airport Runway Engineering',
+                        instruction: 'International airports require runways over three kilometres long, built far thicker than normal roads. What two engineering demands determine runway design?',
+                        visualHTML: '<div class="text-7xl">✈️</div>',
+                        options: [
+                            'High-speed takeoff distance for aerodynamic lift and extreme pavement strength for heavy landings',
+                            'Making runways curved so aircraft automatically turn toward their destination',
+                            'Leaving soft gravel on the tarmac to slow planes down during takeoff'
+                        ],
+                        correctAnswer: 'High-speed takeoff distance for aerodynamic lift and extreme pavement strength for heavy landings',
+                        hint: 'Picture a 300-tonne jet accelerating to 280 km/h and then touching down forcefully on its tyres.',
+                        successMsg: 'Great reasoning! Runways combine long, unobstructed acceleration strips with ultra-strong pavements to absorb heavy landing impacts.'
+                    },
+                    {
+                        conceptId: 27,
+                        conceptTitle: 'Hydraulics & Counterweights',
+                        instruction: "A crane operator lifts a 12-tonne concrete bridge beam into place with smooth fingertip controls. What engineering principle multiplies the operator's small input into huge lifting force?",
+                        visualHTML: '<div class="text-7xl">🏗️</div>',
+                        options: [
+                            'Pressurised hydraulic fluid, pulley systems, and counterweights working together to multiply mechanical force',
+                            'Hidden magnets inside the concrete pulling it upward toward the crane boom',
+                            'High-speed fans blowing air underneath the beam to make it hover'
+                        ],
+                        correctAnswer: 'Pressurised hydraulic fluid, pulley systems, and counterweights working together to multiply mechanical force',
+                        hint: 'Think about hydraulics (pressurised oil in cylinders) and heavy counterweights keeping a tall crane balanced.',
+                        successMsg: 'Ka pai! Hydraulics, pulleys, and counterweights give heavy plant massive mechanical advantage while keeping the crane stable.'
+                    },
+                    {
+                        conceptId: 28,
+                        conceptTitle: 'Stormwater Filtration & Te Mana o te Wai',
+                        instruction: 'Guided by Te Mana o te Wai, a city designs roadside stormwater grates and rain gardens. Why must stormwater runoff be filtered before reaching local streams?',
+                        visualHTML: '<div class="text-7xl">🌧️</div>',
+                        options: [
+                            'Road runoff carries tyre dust, oil, and litter that can harm aquatic wildlife if discharged untreated',
+                            'Rainwater from streets is too clean and needs mud added before entering rivers',
+                            'Stormwater grates lead directly to household drinking-water tanks'
+                        ],
+                        correctAnswer: 'Road runoff carries tyre dust, oil, and litter that can harm aquatic wildlife if discharged untreated',
+                        hint: 'Think about what collects on dry city roads between rainstorms and washes off when heavy rain hits.',
+                        successMsg: 'Ka pai! Stormwater drains prevent street flooding, and rain gardens filter oil and sediment to uphold Te Mana o te Wai.'
+                    },
+                    {
+                        conceptId: 29,
+                        conceptTitle: 'Resource Recovery & Diversion',
+                        instruction: 'Modern resource-recovery crews sort kerbside collections into recycling, food organics, and landfill bins. Why is diverting organics and recyclables vital for urban infrastructure?',
+                        visualHTML: '<div class="text-7xl">🚛</div>',
+                        options: [
+                            'It cuts methane emissions from landfills, conserves raw materials, and extends landfill lifespan',
+                            'It eliminates the need for rubbish trucks to visit suburbs at all',
+                            'Plastic and glass break down into fertile compost within two weeks'
+                        ],
+                        correctAnswer: 'It cuts methane emissions from landfills, conserves raw materials, and extends landfill lifespan',
+                        hint: 'Consider what gas rotting food creates when buried without oxygen, and how scarce landfill space is.',
+                        successMsg: 'Spot on! Waste diversion turns organics into compost and recovers valuable materials, cutting greenhouse gases and landfill pressure.'
+                    },
+                    {
+                        conceptId: 30,
+                        conceptTitle: 'Preventive Asset Maintenance',
+                        instruction: 'Road inspectors spot tiny hairline cracks in an asphalt highway and seal them immediately before winter. Why is early preventive maintenance smarter than waiting for potholes?',
+                        visualHTML: '<div class="text-7xl">🛠️</div>',
+                        options: [
+                            'Sealing cracks stops water entering the gravel base, preventing rapid structural collapse and costly rebuilds',
+                            'Hairline cracks vanish on their own once heavy trucks drive over them',
+                            'Waiting until the whole road crumbles saves money and reduces traffic disruption'
+                        ],
+                        correctAnswer: 'Sealing cracks stops water entering the gravel base, preventing rapid structural collapse and costly rebuilds',
+                        hint: 'Water is the number-one enemy of road foundations—what happens when traffic pounds water-soaked gravel?',
+                        successMsg: 'Ka pai! Preventive maintenance keeps water out of the road base, multiplying asset lifespan at a fraction of full-rebuild cost.'
+                    }
+                ]
+            },
+            {
+                id: 7,
+                title: '7. Stem: Clean & Connected',
+                icon: '☀️',
+                subject: 'Comms & Renewables (31–35)',
+                characterId: 'svg-tui',
+                questions: [
+                    {
+                        conceptId: 31,
+                        conceptTitle: 'Fibre-Optic Broadband',
+                        instruction: "Aotearoa's ultra-fast broadband uses buried fibre-optic cables thinner than a human hair. How do these glass fibres transmit huge amounts of data across towns?",
+                        visualHTML: '<div class="text-7xl">💻</div>',
+                        options: [
+                            'By bouncing rapid pulses of laser light internally along pure glass strands at near light speed',
+                            'By sending tiny bursts of water pressure through hollow plastic straws',
+                            'By pushing slow electrical sparks through thick iron chains'
+                        ],
+                        correctAnswer: 'By bouncing rapid pulses of laser light internally along pure glass strands at near light speed',
+                        hint: 'Fibre-optic means light-carrying fibres—light pulses carry far more data with less signal loss than copper.',
+                        successMsg: 'Brilliant! Fibre-optic cables guide high-speed light pulses through total internal reflection, enabling massive data bandwidth.'
+                    },
+                    {
+                        conceptId: 32,
+                        conceptTitle: 'Cellular & Radio Networks',
+                        instruction: 'You video-call a friend while walking through a regional park with no wires attached. How does a mobile phone network connect your call wirelessly?',
+                        visualHTML: '<div class="text-7xl">📡</div>',
+                        options: [
+                            'Your phone exchanges invisible radio waves with nearby cell towers linked into the fibre network',
+                            'Your phone projects sound waves loud enough to travel directly across the country',
+                            'Cell towers bounce signals exclusively off clouds above the park'
+                        ],
+                        correctAnswer: 'Your phone exchanges invisible radio waves with nearby cell towers linked into the fibre network',
+                        hint: 'Wireless phones still rely on a wired backbone—radio waves cover the last stretch between your hand and the tower.',
+                        successMsg: 'Ka pai! Cell towers bridge wireless radio-frequency signals from mobile devices straight into the high-speed fibre backbone.'
+                    },
+                    {
+                        conceptId: 33,
+                        conceptTitle: 'Renewable Electricity Transition',
+                        instruction: "Over 80% of Aotearoa's electricity already comes from renewable sources like hydro, geothermal, and wind. Why are engineers working to push renewable generation even higher?",
+                        visualHTML: '<div class="text-7xl">🌱</div>',
+                        options: [
+                            'Renewable sources replenish naturally and produce far lower greenhouse gas emissions than fossil fuels',
+                            'Renewable power stations never require maintenance or grid connections',
+                            'Fossil fuels like coal cannot produce enough heat to spin a turbine'
+                        ],
+                        correctAnswer: 'Renewable sources replenish naturally and produce far lower greenhouse gas emissions than fossil fuels',
+                        hint: 'Compare burning finite carbon fuels with harvesting ongoing natural flows of water, wind, sun, and earth heat.',
+                        successMsg: 'Spot on! Expanding renewable electricity slashes carbon emissions and strengthens long-term energy security for Aotearoa.'
+                    },
+                    {
+                        conceptId: 34,
+                        conceptTitle: 'Photovoltaic Solar Farms',
+                        instruction: 'A sunny Marlborough paddock is converted into an agrivoltaic solar farm where sheep graze under shiny blue panels. How do photovoltaic cells generate electricity?',
+                        visualHTML: '<div class="text-7xl">☀️</div>',
+                        options: [
+                            'Semiconductor silicon layers absorb sunlight photons and release electrons to create direct current',
+                            'Mirrors inside every panel boil groundwater to spin tiny underground fans',
+                            'The panels only work when air temperatures climb above 35 degrees Celsius'
+                        ],
+                        correctAnswer: 'Semiconductor silicon layers absorb sunlight photons and release electrons to create direct current',
+                        hint: 'Solar panels rely on light energy (photons), not heat—they even work well on bright, cool winter days.',
+                        successMsg: 'Ka pai! Photovoltaic cells convert sunlight directly into electrical current with no moving parts and can share land with grazing.'
+                    },
+                    {
+                        conceptId: 35,
+                        conceptTitle: 'Wind Turbine Aerodynamics',
+                        instruction: 'Along windy ridgelines near Te Whanganui-a-Tara, giant three-bladed wind turbines face into the breeze. Why are their blades shaped like aircraft wings?',
+                        visualHTML: '<div class="text-7xl">🌬️</div>',
+                        options: [
+                            'Aerodynamic lift turns the rotor efficiently across a wide range of wind speeds to drive the generator',
+                            'Flat wooden paddles would spin too fast and fly off the tower',
+                            'Wing shapes push air backward to create artificial wind for nearby farms'
+                        ],
+                        correctAnswer: 'Aerodynamic lift turns the rotor efficiently across a wide range of wind speeds to drive the generator',
+                        hint: 'Think about how air moving over a curved aerofoil generates smooth lifting force rather than just drag.',
+                        successMsg: 'Excellent physics! Aerofoil blades harness aerodynamic lift to convert kinetic wind energy into clean grid electricity efficiently.'
+                    }
+                ]
+            },
+            {
+                id: 8,
+                title: '8. Stem: Smart Grids & Motion',
+                icon: '🔋',
+                subject: 'Intelligent Systems (36–40)',
+                characterId: 'svg-ruru',
+                questions: [
+                    {
+                        conceptId: 36,
+                        conceptTitle: 'Off-Peak EV Charging',
+                        instruction: 'As more families in Aotearoa switch to electric vehicles, grid engineers encourage overnight home charging. Why is off-peak charging helpful for the power network?',
+                        visualHTML: '<div class="text-7xl">🔋</div>',
+                        options: [
+                            'Electricity demand is low overnight, so EVs soak up spare renewable capacity without overloading evening peaks',
+                            'Car batteries cannot accept electrical charge while the sun is shining',
+                            'Night-time electricity has higher voltage that makes cars drive faster'
+                        ],
+                        correctAnswer: 'Electricity demand is low overnight, so EVs soak up spare renewable capacity without overloading evening peaks',
+                        hint: 'Compare grid load at 6 pm dinner time versus 2 am when most households are asleep.',
+                        successMsg: 'Ka pai! Off-peak EV charging flattens demand spikes and uses surplus clean electricity without requiring extra peak power plants.'
+                    },
+                    {
+                        conceptId: 37,
+                        conceptTitle: 'Two-Way Smart Grids',
+                        instruction: 'A Smart Grid links rooftop solar, community batteries, and digital meters with two-way communication. How does this intelligence improve energy reliability?',
+                        visualHTML: '<div class="text-7xl">🧠</div>',
+                        options: [
+                            'It monitors real-time supply and demand, routing stored power automatically to critical sites like hospitals',
+                            'It disconnects all homes permanently from the national transmission network',
+                            'It predicts exact lottery numbers using household power meters'
+                        ],
+                        correctAnswer: 'It monitors real-time supply and demand, routing stored power automatically to critical sites like hospitals',
+                        hint: 'Traditional grids only push power one way—think about what two-way data and battery storage unlock.',
+                        successMsg: 'Spot on! Smart Grids balance distributed solar, batteries, and flexible loads in real time to keep essential services powered.'
+                    },
+                    {
+                        conceptId: 38,
+                        conceptTitle: 'High-Capacity Public Transit',
+                        instruction: 'During morning rush hour, one electric bus or commuter train carries 70 passengers along a dedicated corridor. How does this transform urban transport efficiency?',
+                        visualHTML: '<div class="text-7xl">🚌</div>',
+                        options: [
+                            'It moves far more people per square metre of road space while cutting congestion and per-person emissions',
+                            'It increases traffic jams because buses are longer than private cars',
+                            'It requires every street to be widened into eight motorway lanes'
+                        ],
+                        correctAnswer: 'It moves far more people per square metre of road space while cutting congestion and per-person emissions',
+                        hint: 'Picture 60 single-occupancy cars lined up bumper-to-bumper versus one sleek electric bus.',
+                        successMsg: 'Ka pai! High-capacity public transit maximises people moved per lane, freeing road space and slashing urban carbon emissions.'
+                    },
+                    {
+                        conceptId: 39,
+                        conceptTitle: 'Roundabout Crash Reduction',
+                        instruction: 'Safety engineers often replace dangerous four-way crossroads with a modern roundabout. Why do roundabouts dramatically reduce severe side-impact crashes?',
+                        visualHTML: '<div class="text-7xl">🔄</div>',
+                        options: [
+                            'Curved entry lanes slow vehicles down and align traffic in one direction, eliminating high-speed head-on and side impacts',
+                            'Drivers are allowed to cross straight over the centre island when in a hurry',
+                            'Roundabouts use extra traffic lights at every single exit'
+                        ],
+                        correctAnswer: 'Curved entry lanes slow vehicles down and align traffic in one direction, eliminating high-speed head-on and side impacts',
+                        hint: 'Notice both vehicle speed and the angle at which cars meet inside a circular intersection.',
+                        successMsg: 'Great traffic engineering! Roundabouts lower approach speeds and cut conflict points, preventing the most severe crash types.'
+                    },
+                    {
+                        conceptId: 40,
+                        conceptTitle: 'Geospatial Land Surveying',
+                        instruction: 'Before excavators dig a single trench for a new stormwater pipeline, land surveyors set up yellow total-station tripods. What critical problem are they preventing?',
+                        visualHTML: '<div class="text-7xl">📐</div>',
+                        options: [
+                            'Precise elevation and boundary measurements ensure pipes slope downhill properly and avoid buried cables',
+                            'Surveyors are filming promotional videos for the construction company',
+                            'Surveyors only check whether the grass is green enough to mow'
+                        ],
+                        correctAnswer: 'Precise elevation and boundary measurements ensure pipes slope downhill properly and avoid buried cables',
+                        hint: 'Gravity-fed drains will back up and flood if a pipe slopes even slightly the wrong way!',
+                        successMsg: 'Ka pai! Geospatial surveying ensures exact gradients, safe property boundaries, and protection of existing underground utilities.'
+                    }
+                ]
+            },
+            {
+                id: 9,
+                title: '9. Stem: Resilience & Teamwork',
+                icon: '🌿',
+                subject: 'Seismic & Green Design (41–45)',
+                characterId: 'svg-takahe',
+                questions: [
+                    {
+                        conceptId: 41,
+                        conceptTitle: 'Seismic Base Isolation',
+                        instruction: 'In earthquake-prone Aotearoa, landmark buildings like Te Papa sit on flexible lead-rubber base-isolation bearings. How do these bearings protect the structure during strong shaking?',
+                        visualHTML: '<div class="text-7xl">🏢</div>',
+                        options: [
+                            'They absorb seismic energy and let the ground move underneath while the building sways gently',
+                            'They bolt the building rigidly to bedrock so it never moves a single millimetre',
+                            'They launch the building upward into the air until the tremor stops'
+                        ],
+                        correctAnswer: 'They absorb seismic energy and let the ground move underneath while the building sways gently',
+                        hint: 'Think of shock absorbers on a mountain bike—decoupling the frame from violent bumps reduces structural stress.',
+                        successMsg: 'Outstanding! Base-isolation bearings decouple buildings from violent ground motion, keeping structures and people far safer.'
+                    },
+                    {
+                        conceptId: 42,
+                        conceptTitle: 'Hydrostatic Dam Pressure',
+                        instruction: 'A large concrete hydroelectric dam spans a deep river gorge in Aotearoa. Why must the bottom of a dam wall be built much thicker than the top?',
+                        visualHTML: '<div class="text-7xl">🌊</div>',
+                        options: [
+                            'Water pressure increases with depth, pushing far harder against the base of the dam than the surface',
+                            'Fish swim harder near the bottom and bump into the concrete',
+                            'Making the top thin saves paint while the bottom hides underground'
+                        ],
+                        correctAnswer: 'Water pressure increases with depth, pushing far harder against the base of the dam than the surface',
+                        hint: 'Remember how your ears feel more pressure when you dive to the bottom of a deep swimming pool.',
+                        successMsg: 'Ka pai! Hydrostatic pressure grows with depth, so dams taper wider at the base to resist immense water forces safely.'
+                    },
+                    {
+                        conceptId: 43,
+                        conceptTitle: 'Potable vs. Sewer Separation',
+                        instruction: 'Civil engineers strictly separate pressurised drinking-water mains from gravity-fed sanitary sewer pipes. Why is complete pipe separation non-negotiable for public health?',
+                        visualHTML: '<div class="text-7xl">🚱</div>',
+                        options: [
+                            'It prevents sewage pathogens from ever cross-contaminating clean potable drinking water',
+                            'Dirty water flows faster when it shares the exact same pipe with tap water',
+                            'Separate pipes are only used so plumbers can tell hot water from cold water'
+                        ],
+                        correctAnswer: 'It prevents sewage pathogens from ever cross-contaminating clean potable drinking water',
+                        hint: 'Think about what would happen to community health if a small leak let wastewater mix into drinking supplies.',
+                        successMsg: "Spot on! Strict separation and positive drinking-water pressure form one of modern history's greatest public health protections."
+                    },
+                    {
+                        conceptId: 44,
+                        conceptTitle: 'Green Roof Infrastructure',
+                        instruction: 'In dense city centres, architects install living green roofs planted with hardy native species. How does green infrastructure help both buildings and stormwater drains?',
+                        visualHTML: '<div class="text-7xl">🌿</div>',
+                        options: [
+                            'Plants and soil absorb heavy rainfall to slow runoff while cooling rooftops and insulating buildings',
+                            'Green roofs stop rain from falling over the city centre completely',
+                            'They replace the need for structural steel columns inside the building'
+                        ],
+                        correctAnswer: 'Plants and soil absorb heavy rainfall to slow runoff while cooling rooftops and insulating buildings',
+                        hint: 'Compare a hot black metal roof shedding instant rain with a living sponge of soil and native plants.',
+                        successMsg: 'Ka pai! Green infrastructure acts like a natural sponge and shade canopy—reducing urban heat islands and easing flash-flood peaks.'
+                    },
+                    {
+                        conceptId: 45,
+                        conceptTitle: 'Cascading Utility Resilience',
+                        instruction: 'During a major storm outage, a town loses electricity and soon notices water pressure dropping and cell towers weakening. What does this reveal about modern infrastructure?',
+                        visualHTML: '<div class="text-7xl">🤝</div>',
+                        options: [
+                            'Critical systems are tightly coupled, so backup power is vital to stop cascading failures across water and comms',
+                            'Water pumps and cell towers never use electricity to operate',
+                            'Storm outages only affect household televisions and street lamps'
+                        ],
+                        correctAnswer: 'Critical systems are tightly coupled, so backup power is vital to stop cascading failures across water and comms',
+                        hint: 'Water pumps, traffic signals, and radio towers all need energy—one outage can trigger domino effects.',
+                        successMsg: 'Deep systems thinking! Because utilities are tightly coupled, resilient cities build backup batteries and generators at key hubs.'
+                    }
+                ]
+            },
+            {
+                id: 10,
+                title: '10. Bloom: Master Designer',
+                icon: '🏆',
+                subject: 'Kaitiakitanga & Leadership (46–50)',
+                characterId: 'svg-piwakawaka',
+                questions: [
+                    {
+                        conceptId: 46,
+                        conceptTitle: 'Low-Glare Safety Design',
+                        instruction: 'As Lead Designer on a foggy coastal highway bridge, you must select protective coatings and lighting. Which design choice best prioritises night-time and fog safety?',
+                        visualHTML: '<div class="text-7xl">🌉</div>',
+                        options: [
+                            'High-contrast reflective markings, corrosion-resistant coatings, and shielded low-glare LED guide lights',
+                            'Dark matte camouflage paint so the bridge blends invisibly into the sea mist',
+                            "Blinding floodlights aimed directly into oncoming drivers' eyes"
+                        ],
+                        correctAnswer: 'High-contrast reflective markings, corrosion-resistant coatings, and shielded low-glare LED guide lights',
+                        hint: 'Good safety design guides drivers clearly without causing glare or harming nocturnal wildlife.',
+                        successMsg: 'Ka pai! High-visibility markings, salt-resistant coatings, and shielded LEDs protect travellers and local wildlife alike.'
+                    },
+                    {
+                        conceptId: 47,
+                        conceptTitle: 'Rapid Electric Transit Strategy',
+                        instruction: 'A fast-growing city in Aotearoa faces daily gridlock and rising transport emissions. Which long-term infrastructure strategy tackles both problems most effectively?',
+                        visualHTML: '<div class="text-7xl">🚝</div>',
+                        options: [
+                            'Investing in frequent electric rapid transit paired with safe walking and cycling feeders',
+                            'Removing all footpaths to squeeze one extra car lane onto every street',
+                            'Encouraging every commuter to drive a larger petrol vehicle alone'
+                        ],
+                        correctAnswer: 'Investing in frequent electric rapid transit paired with safe walking and cycling feeders',
+                        hint: 'Widening roads alone often attracts more cars (induced demand)—how can we move more people cleanly?',
+                        successMsg: 'Visionary planning! Rapid electric transit plus safe active-travel feeders breaks congestion while slashing transport emissions.'
+                    },
+                    {
+                        conceptId: 48,
+                        conceptTitle: 'Layered Civil Site Safety',
+                        instruction: 'On an active civil construction site, excavators and cranes operate near public footpaths. How do professional teams keep both workers and passers-by safe?',
+                        visualHTML: '<div class="text-7xl">🚜</div>',
+                        options: [
+                            'Through exclusion fences, trained operators, reversing cameras, spotters, and clear safety briefings',
+                            'By relying on pedestrians to sprint past moving diggers quickly',
+                            'By turning off warning beepers so the site stays completely silent'
+                        ],
+                        correctAnswer: 'Through exclusion fences, trained operators, reversing cameras, spotters, and clear safety briefings',
+                        hint: 'Heavy machinery is powerful and helpful when strict physical barriers and trained human oversight work together.',
+                        successMsg: 'Spot on! Layered safety controls—barriers, sensors, training, and spotters—keep complex engineering sites safe for everyone.'
+                    },
+                    {
+                        conceptId: 49,
+                        conceptTitle: '50-Year Sustainable Masterplan',
+                        instruction: 'You are presenting a 50-year city masterplan to your local community and mana whenua. Which three pillars define truly sustainable infrastructure design?',
+                        visualHTML: '<div class="text-7xl">💛</div>',
+                        options: [
+                            'Resilient safety, Kaitiakitanga, and fair access for every neighbourhood',
+                            'Fastest possible construction, shortest warranty, and lowest upfront cost',
+                            'Building luxury features in one suburb while ignoring basic water pipes elsewhere'
+                        ],
+                        correctAnswer: 'Resilient safety, Kaitiakitanga, and fair access for every neighbourhood',
+                        hint: 'Think about who infrastructure serves and how long it must care for both people and Papatūānuku.',
+                        successMsg: 'Ka pai! Great infrastructure balances engineering resilience, Kaitiakitanga for Papatūānuku, and equitable access for all.'
+                    },
+                    {
+                        conceptId: 50,
+                        conceptTitle: 'Active Infrastructure Citizenship',
+                        instruction: 'Final Challenge with Kākāpō: Why does understanding hidden energy, water, and transport networks empower young citizens like you today?',
+                        visualHTML: '<div class="text-7xl">👷‍♀️</div>',
+                        options: [
+                            'It helps us conserve resources, make informed community choices, and design cleaner, fairer future cities',
+                            'Because only adult politicians are allowed to care about how cities work',
+                            'Because modern infrastructure is finished and will never need creative new thinkers'
+                        ],
+                        correctAnswer: 'It helps us conserve resources, make informed community choices, and design cleaner, fairer future cities',
+                        hint: 'Every town in Aotearoa needs informed young Kaitiaki who understand how systems connect.',
+                        successMsg: 'Tino Pai Rawa Atu! Understanding how cities breathe and connect empowers you to shape a resilient, clean future for Aotearoa!'
+                    }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+         * 5. VISUAL EFFECTS, TRANSITION HYGIENE & UI RENDERING
+         * ========================================================================= */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function burstEnergyConfetti(x, y) {
+            const symbols = ['⚡', '🏗️', '🌉', '💡', '⚙️', '✨', '🦜'];
+            for (let i = 0; i < 24; i++) {
+                const particle = document.createElement('div');
+                particle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle text-4xl drop-shadow-md';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 80 + Math.random() * 160;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 360}deg`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 900);
+            }
+        }
+
+        function showFieldClueBanner(type, message) {
+            const banner = document.getElementById('field-clue-banner');
+            const textEl = document.getElementById('field-clue-text');
+            if (!banner || !textEl) return;
+
+            banner.classList.remove(
+                'hidden',
+                'bg-rose-50', 'border-rose-300', 'text-rose-900',
+                'bg-emerald-50', 'border-emerald-400', 'text-emerald-950'
+            );
+
+            if (type === 'hint') {
+                banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                textEl.innerText = `🧭 Field Clue: ${message}`;
+            } else {
+                banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+                textEl.innerText = `✅ ${message}`;
+            }
+        }
+
+        function hideFieldClueBanner() {
+            const banner = document.getElementById('field-clue-banner');
+            const textEl = document.getElementById('field-clue-text');
+            if (banner) banner.classList.add('hidden');
+            if (textEl) textEl.innerText = '';
+        }
+
+        function hideLoadingOverlayImmediate() {
+            if (levelTransitionTimer) {
+                clearTimeout(levelTransitionTimer);
+                levelTransitionTimer = null;
+            }
+            if (loadingFadeTimer) {
+                clearTimeout(loadingFadeTimer);
+                loadingFadeTimer = null;
+            }
+            const loader = document.getElementById('loading-overlay');
+            if (loader) {
+                loader.classList.add('opacity-0', 'hidden');
+                loader.classList.remove('flex', 'pointer-events-auto');
+            }
+        }
+
+        function resetQaUnlockButton() {
+            const icon = document.getElementById('qa-unlock-icon');
+            const label = document.getElementById('qa-unlock-label');
+            const btn = document.getElementById('btn-qa-unlock');
+            if (!icon || !label || !btn) return;
+
+            if (GameState.unlockedLevel >= levelsData.length) {
+                icon.innerText = '✅';
+                label.innerText = 'All 10 Unlocked';
+                btn.classList.remove('bg-slate-800', 'text-amber-300', 'hover:bg-slate-700');
+                btn.classList.add('bg-emerald-700', 'text-white', 'hover:bg-emerald-600');
+            } else {
+                icon.innerText = '🔓';
+                label.innerText = 'QA Unlock All';
+                btn.classList.remove('bg-emerald-700', 'text-white', 'hover:bg-emerald-600');
+                btn.classList.add('bg-slate-800', 'text-amber-300', 'hover:bg-slate-700');
+            }
+        }
+
+        function returnToHub() {
+            stopSpeech();
+            hideLoadingOverlayImmediate();
+            hideFieldClueBanner();
+            GameState.currentScreen = 'hub';
+            GameState.isTransitioning = false;
+            document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+            document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+            renderHub();
+        }
+
+        function renderHub() {
+            const container = document.getElementById('map-nodes');
+            container.innerHTML = '';
+            resetQaUnlockButton();
+
+            levelsData.forEach((level) => {
+                const isLocked = level.id > GameState.unlockedLevel;
+                const btn = document.createElement('button');
+                btn.className = `game-btn p-4 sm:p-6 rounded-3xl border-4 border-white text-left flex items-center gap-4 sm:gap-5 w-full ${
+                    isLocked ? 'bg-slate-200 level-locked text-slate-400' : 'bg-white hover:bg-amber-50 shadow-lg'
+                }`;
+                btn.innerHTML = `
+                    <div class="text-4xl sm:text-5xl drop-shadow-md shrink-0">${isLocked ? '🔒' : level.icon}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-lg sm:text-2xl text-slate-800 truncate serif-heading">${level.title}</div>
+                        <div class="text-xs sm:text-base font-bold uppercase tracking-wider mt-1 ${
+                            isLocked ? 'text-slate-400' : 'text-amber-700'
+                        }">${isLocked ? 'Locked' : level.subject}</div>
+                    </div>
+                `;
+                if (!isLocked) btn.onclick = () => loadLevel(level);
+                container.appendChild(btn);
+            });
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.isTransitioning = false;
+            hideFieldClueBanner();
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+            }
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+
+            // Star progress bar (5 stars per level)
+            const progressContainer = document.getElementById('level-progress');
+            progressContainer.innerHTML = '';
+            for (let i = 0; i < level.questions.length; i++) {
+                const star = document.createElement('span');
+                star.innerText = '⭐';
+                star.className = `text-base sm:text-2xl drop-shadow-sm ${
+                    i <= GameState.currentQuestionIndex ? 'star-filled text-amber-400' : 'star-empty text-slate-300'
+                }`;
+                progressContainer.appendChild(star);
+            }
+
+            document.getElementById('concept-badge').innerText = `Concept #${currentQ.conceptId} • ${currentQ.conceptTitle}`;
+            document.getElementById('level-instruction').innerText = currentQ.instruction;
+            document.getElementById('level-visual').innerHTML = currentQ.visualHTML;
+            document.getElementById('level-character').innerHTML = document.getElementById(level.characterId).innerHTML;
+            document.getElementById('level-character').className = 'animate-float';
+
+            // Render unbiased Fisher-Yates shuffled pastel option cards + individual listen buttons
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.innerHTML = '';
+
+            const colors = [
+                'bg-amber-100 border-amber-300 text-amber-950',
+                'bg-sky-100 border-sky-300 text-sky-950',
+                'bg-emerald-100 border-emerald-300 text-emerald-950'
+            ];
+
+            const shuffledOptions = shuffleArray(currentQ.options);
+
+            shuffledOptions.forEach((opt, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-3 w-full';
+
+                const btn = document.createElement('button');
+                btn.className = `option-answer-btn game-btn ${colors[idx % colors.length]} hover:brightness-95 font-bold text-base sm:text-2xl py-4 px-4 sm:py-5 sm:px-6 rounded-3xl border-4 flex-1 h-auto min-h-[82px] sm:min-h-[90px] whitespace-normal break-words leading-snug flex items-center justify-center text-center shadow-lg relative overflow-hidden`;
+                btn.innerHTML = `<span class="relative z-10">${opt}</span>`;
+                btn.onclick = () => checkAnswer(opt, level, btn);
+
+                const ttsOptionBtn = document.createElement('button');
+                ttsOptionBtn.type = 'button';
+                ttsOptionBtn.className = 'option-tts-btn game-btn bg-orange-100 hover:bg-orange-200 border-orange-300 text-orange-950 rounded-3xl border-4 px-3.5 sm:px-5 flex items-center justify-center text-xl sm:text-2xl shadow-lg shrink-0';
+                ttsOptionBtn.title = 'Listen to this option';
+                ttsOptionBtn.setAttribute('aria-label', 'Listen to option: ' + opt);
+                ttsOptionBtn.innerText = '🔊';
+                ttsOptionBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    if (GameState.isTransitioning) return;
+                    speak(opt, null, btn);
+                };
+
+                row.appendChild(btn);
+                row.appendChild(ttsOptionBtn);
+                optionsContainer.appendChild(row);
+            });
+
+            document.getElementById('level-playarea').scrollTop = 0;
+            speak(currentQ.instruction, null, document.getElementById('instruction-box'));
+        }
+
+        function checkAnswer(selected, level, btnElement) {
+            if (GameState.isTransitioning) return;
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const allAnswerBtns = document.getElementById('level-options').querySelectorAll('.option-answer-btn');
+            const allTtsBtns = document.getElementById('level-options').querySelectorAll('.option-tts-btn');
+
+            if (selected === currentQ.correctAnswer) {
+                GameState.isTransitioning = true;
+                SoundManager.playSuccess();
+                allAnswerBtns.forEach(b => (b.disabled = true));
+                allTtsBtns.forEach(b => (b.disabled = true));
+
+                btnElement.className =
+                    'option-answer-btn game-btn bg-emerald-600 border-emerald-700 text-white font-bold text-base sm:text-2xl py-4 px-4 sm:py-5 sm:px-6 rounded-3xl border-4 flex-1 scale-[1.02] h-auto min-h-[82px] sm:min-h-[90px] whitespace-normal break-words leading-snug flex items-center justify-center text-center z-10 transition-transform duration-300 shadow-2xl';
+
+                const rect = btnElement.getBoundingClientRect();
+                burstEnergyConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float', 'error-shake');
+                charEl.classList.add('animate-bounce-fast');
+
+                showFieldClueBanner('success', currentQ.successMsg);
+
+                speak(
+                    currentQ.successMsg,
+                    () => {
+                        if (GameState.currentScreen !== 'level') return;
+
+                        if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                            const loader = document.getElementById('loading-overlay');
+                            loader.classList.remove('hidden');
+                            loader.classList.add('flex', 'pointer-events-auto');
+                            loadingFadeTimer = setTimeout(() => loader.classList.remove('opacity-0'), 15);
+
+                            levelTransitionTimer = setTimeout(() => {
+                                if (GameState.currentScreen !== 'level') return;
+                                GameState.currentQuestionIndex++;
+                                loadLevel(level, true);
+                                loader.classList.add('opacity-0');
+                                loader.classList.remove('pointer-events-auto');
+                                loadingFadeTimer = setTimeout(() => {
+                                    loader.classList.add('hidden');
+                                    loader.classList.remove('flex');
+                                }, 300);
+                            }, 850);
+                        } else {
+                            GameState.isTransitioning = false;
+                            if (level.id === levelsData.length) {
+                                const finaleKakapo = document.getElementById('finale-kakapo');
+                                if (finaleKakapo) finaleKakapo.innerHTML = document.getElementById('svg-kakapo').innerHTML;
+                                const modal = document.getElementById('modal-finale');
+                                modal.classList.remove('hidden');
+                                document.getElementById('finale-box').classList.remove('scale-90');
+                                speak("Tino Pai Rawa Atu! You completed Kākāpō's Advanced Energy and Infrastructure Journey and mastered all 50 concepts of clean engineering and Kaitiakitanga!");
+                            } else {
+                                const modal = document.getElementById('modal-success');
+                                modal.classList.remove('hidden');
+                                document.getElementById('success-box').classList.remove('scale-90');
+                                speak('Ka pai! Sector verified! Ready for the next energy and infrastructure sector.');
+                                if (GameState.unlockedLevel === level.id) GameState.unlockedLevel++;
+                            }
+                        }
+                    },
+                    btnElement
+                );
+            } else {
+                SoundManager.playError();
+
+                const originalClass = btnElement.className;
+                btnElement.className =
+                    'option-answer-btn game-btn bg-rose-600 border-rose-700 text-white font-bold text-base sm:text-2xl py-4 px-4 sm:py-5 sm:px-6 rounded-3xl border-4 flex-1 h-auto min-h-[82px] sm:min-h-[90px] whitespace-normal break-words leading-snug flex items-center justify-center text-center shadow-lg';
+                setTimeout(() => {
+                    if (!GameState.isTransitioning) btnElement.className = originalClass;
+                }, 650);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                void charEl.offsetWidth;
+                charEl.classList.add('error-shake');
+                setTimeout(() => {
+                    charEl.classList.remove('error-shake');
+                    if (!GameState.isTransitioning) charEl.classList.add('animate-float');
+                }, 400);
+
+                // Germane Load Diagnostic Field Clue
+                showFieldClueBanner('hint', currentQ.hint);
+                speak('Not quite! Field Clue: ' + currentQ.hint, null, document.getElementById('instruction-box'));
+            }
+        }
+
+        /* =========================================================================
+         * 6. SINGLE-BOUND EVENT LISTENERS & INITIALISATION
+         * ========================================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            // Render miniature flagship Kākāpō inside the Hub badge
+            const miniBadge = document.getElementById('hub-kakapo-mini');
+            const kakapoTpl = document.getElementById('svg-kakapo');
+            if (miniBadge && kakapoTpl) {
+                miniBadge.innerHTML = kakapoTpl.innerHTML;
+                const miniSvg = miniBadge.querySelector('svg');
+                if (miniSvg) miniSvg.setAttribute('class', 'w-6 h-6');
+            }
+
+            loadVoices();
+            renderHub();
+
+            document.getElementById('btn-qa-unlock')?.addEventListener('click', () => {
+                if (GameState.unlockedLevel < levelsData.length) {
+                    GameState.unlockedLevel = levelsData.length;
+                } else {
+                    GameState.unlockedLevel = 1;
+                }
+                resetQaUnlockButton();
+                renderHub();
+            });
+
+            document.getElementById('btn-back')?.addEventListener('click', () => {
+                returnToHub();
+            });
+
+            document.getElementById('btn-next')?.addEventListener('click', () => {
+                stopSpeech();
+                document.getElementById('success-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-success').classList.add('hidden'), 200);
+                returnToHub();
+            });
+
+            document.getElementById('btn-restart')?.addEventListener('click', () => {
+                stopSpeech();
+                document.getElementById('finale-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-finale').classList.add('hidden'), 200);
+                GameState.unlockedLevel = 1;
+                resetQaUnlockButton();
+                returnToHub();
+            });
+
+            document.getElementById('btn-speech')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    speak(document.getElementById('hub-instruction').innerText);
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    speak(
+                        GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction,
+                        null,
+                        document.getElementById('instruction-box')
+                    );
+                }
+            });
+
+            document.getElementById('btn-speed')?.addEventListener('click', () => {
+                const mode = SpeechPacing.cycle();
+                document.getElementById('speed-icon').innerText = mode.icon;
+                document.getElementById('speed-label').innerText = mode.label;
+                document.getElementById('btn-speed').title = mode.title;
+
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    speak(document.getElementById('hub-instruction').innerText);
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    speak(
+                        GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction,
+                        null,
+                        document.getElementById('instruction-box')
+                    );
+                }
+            });
+
+            document.getElementById('instruction-box')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    speak(
+                        GameState.currentLevelObj.questions[GameState.currentQuestionIndex].instruction,
+                        null,
+                        document.getElementById('instruction-box')
+                    );
+                }
+            });
+
+            document.getElementById('btn-educator')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                stopSpeech();
+                loadVoices();
+                document.getElementById('modal-educator').classList.remove('hidden');
+                setTimeout(() => document.getElementById('educator-box').classList.remove('scale-90'), 10);
+            });
+
+            document.getElementById('btn-close-educator')?.addEventListener('click', () => {
+                stopSpeech();
+                document.getElementById('educator-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-educator').classList.add('hidden'), 200);
+            });
+
+            document.getElementById('voice-select')?.addEventListener('change', (e) => {
+                const chosen = availableEnglishVoices.find(v => v.voiceURI === e.target.value);
+                if (chosen) {
+                    currentVoice = chosen;
+                    manualVoiceOverride = true;
+                    updateActiveVoiceBadge();
+                }
+            });
+
+            document.getElementById('btn-test-voice')?.addEventListener('click', () => {
+                if (GameState.isTransitioning) return;
+                speak("Kia ora! Welcome to Kākāpō's Advanced Energy and Infrastructure Journey in Aotearoa, where clean engineering and Kaitiakitanga come together.");
+            });
+
+            document.getElementById('btn-music')?.addEventListener('click', () => SoundManager.toggleMusic());
+
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.game-btn');
+                if (
+                    btn &&
+                    btn.id !== 'btn-music' &&
+                    btn.id !== 'btn-speech' &&
+                    btn.id !== 'btn-speed' &&
+                    btn.id !== 'btn-test-voice' &&
+                    !btn.classList.contains('option-tts-btn')
+                ) {
+                    SoundManager.playClick();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
